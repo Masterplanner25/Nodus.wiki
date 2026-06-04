@@ -1,0 +1,92 @@
+# Security
+
+## Supported Versions
+
+Security fixes are applied to the **latest stable version** only.
+
+| Version | Supported |
+|---|---|
+| v4.0.x (latest, pre-release) | ✅ Yes |
+| v3.0.2 (last published) | ✅ Yes (critical fixes only) |
+| v3.0.1 and earlier | ❌ No |
+
+## Reporting a Vulnerability
+
+If you discover a security vulnerability, **do not open a public GitHub issue**.
+
+Instead:
+
+1. Email the maintainer, **or**
+2. Open a **private security report** via [GitHub's private vulnerability reporting](https://github.com/Masterplanner25/Nodus/security/advisories/new)
+
+### What to Include
+
+- Description of the vulnerability
+- Steps to reproduce (minimal `.nd` script if applicable)
+- Potential impact
+- Suggested mitigation if known
+
+## What Qualifies as a Security Issue
+
+| Issue Type | Report As |
+|---|---|
+| Arbitrary code execution through the runtime | Security vulnerability |
+| Sandbox escape (bypassing `allowed_paths`, step limits, etc.) | Security vulnerability |
+| Unsafe filesystem access bypassing the allowlist | Security vulnerability |
+| VM state corruption | Security vulnerability |
+| Unsafe interpreter behavior (memory, stack) | Security vulnerability |
+| General crashes and incorrect behavior | Normal GitHub issue |
+| Feature requests | Normal GitHub issue |
+
+## Responsible Disclosure Process
+
+Once a vulnerability is reported:
+
+1. It will be investigated by the maintainer
+2. A fix will be developed
+3. A patch release will be published
+4. Contributors who report vulnerabilities responsibly will be credited in the release notes where appropriate
+
+## Security Philosophy
+
+Nodus prioritizes:
+
+- **Predictable runtime behavior** — explicit execution semantics, no hidden side effects
+- **Explicit sandboxing** — sandbox limits (steps, time, stdout, filesystem, input, call stack) are enforced by the runtime and configurable by the host
+- **Minimal attack surface** — the language core is small; advanced capabilities live in runtime services that can be restricted or omitted
+
+### Sandbox Controls
+
+When embedding Nodus, configure appropriate limits for untrusted code:
+
+```python
+from nodus import NodusRuntime
+
+rt = NodusRuntime(
+    max_steps=50_000,              # instruction count cap
+    timeout_ms=2000,               # wall-clock timeout
+    max_stdout_chars=10_000,       # output cap
+    allowed_paths=["/safe/dir"],   # filesystem allowlist
+    allow_input=False,             # disallow input()
+    max_frames=100,                # call stack depth cap
+)
+```
+
+A sandbox error is raised as `err.kind = "sandbox"` inside scripts and as `RuntimeLimitExceeded` in the Python host.
+
+One remaining gap is a **memory limit** — the amount of data a script can allocate in its VM state. All other sandbox dimensions (steps, time, stdout, filesystem, input, call stack) are enforced.
+
+### Runtime Trust Model
+
+- **Embedded mode** — the host controls all sandbox parameters; untrusted scripts should always run with limits configured
+- **CLI mode** — `nodus run --step-limit N --time-limit N --allow-paths <paths>` for sandboxed execution from the command line
+- **Server mode** — `nodus serve --auth-token <token>` requires an `Authorization` header on all HTTP requests; `--allow-paths` restricts filesystem access
+
+## Known Considerations
+
+Because Nodus executes code, careful review of runtime and VM behavior is important when accepting scripts from untrusted sources. Always:
+
+- Set `max_steps` and `timeout_ms` to prevent runaway scripts
+- Set `allowed_paths` to prevent unauthorized filesystem access
+- Set `allow_input=False` to prevent scripts from reading stdin
+- Set `max_frames` to prevent stack overflow from pathological recursion
