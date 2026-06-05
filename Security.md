@@ -6,8 +6,8 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v4.0.x (latest, pre-release) | ✅ Yes |
-| v3.0.2 (last published) | ✅ Yes (critical fixes only) |
+| v4.0.x (latest) | ✅ Yes |
+| v3.0.2 | ✅ Yes (critical fixes only) |
 | v3.0.1 and earlier | ❌ No |
 
 ## Reporting a Vulnerability

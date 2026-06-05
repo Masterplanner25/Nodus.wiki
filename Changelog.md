@@ -4,9 +4,9 @@ All notable changes to Nodus are documented here.
 
 ---
 
-## v4.0.0 — Pre-release (not yet published to PyPI)
+## v4.0.0 — Released 2026-06-04
 
-> The language is feature-complete. The last published release remains v3.0.2.
+> Published to PyPI. Install: `pip install nodus-lang==4.0.0`. The 29-package companion ecosystem is publishing over 3–4 weeks; 12 packages are already live.
 
 ### Added (Phase 6 — AI-native primitives)
 

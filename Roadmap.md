@@ -1,10 +1,10 @@
 # Roadmap
 
-Nodus v4.0.0 is in pre-release. The last version published to PyPI is **v3.0.2**.
+Nodus v4.0.0 is released. Published to PyPI on 2026-06-04.
 
-## v4.0.0 — Pre-release (preparing for PyPI)
+## v4.0.0 — Released 2026-06-04
 
-`__version__ = "4.0.0"`. Not yet published. All language features are complete.
+`pip install nodus-lang==4.0.0`. Language feature-complete. The 29-package companion ecosystem is publishing over 3–4 weeks; 12 packages are already live on PyPI.
 
 | Goal | Status |
 |---|---|
