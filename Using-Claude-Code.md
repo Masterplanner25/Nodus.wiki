@@ -4,18 +4,26 @@ A language skill for [Claude Code](https://claude.ai/code) is available that tea
 
 ## Installation
 
-1. Download [`nodus.skill`](https://github.com/Masterplanner25/nodus-lang/raw/main/skills/nodus.skill) from the Nodus GitHub repo.
-2. Create (or open) your project's `.claude/commands/` directory.
-3. Drop `nodus.skill` inside it.
-4. Open Claude Code in your project — the skill activates automatically.
+Two files to download from the [`skills/`](https://github.com/Masterplanner25/nodus-lang/tree/main/skills) directory:
+
+| File | Where to put it | Purpose |
+|------|----------------|---------|
+| `nodus.skill` | `.claude/commands/nodus.skill` | Deep Nodus reference — activates on `.nd` files |
+| `project-CLAUDE.md` | `CLAUDE.md` (project root) | Always-loaded critical rules for every session |
 
 ```bash
 mkdir -p .claude/commands
+
+# Skill — deep reference
 curl -L https://github.com/Masterplanner25/nodus-lang/raw/main/skills/nodus.skill \
      -o .claude/commands/nodus.skill
+
+# Project CLAUDE.md template — always-on rules
+curl -L https://github.com/Masterplanner25/nodus-lang/raw/main/skills/project-CLAUDE.md \
+     -o CLAUDE.md
 ```
 
-The skill is active for any session opened inside that project directory.
+Edit `CLAUDE.md` to fill in your project name. Both files activate automatically when you open Claude Code in the project directory.
 
 ## What the skill covers
 
