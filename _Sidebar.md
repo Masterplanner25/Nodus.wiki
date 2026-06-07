@@ -22,6 +22,7 @@
 - [[LSP and Editor Support]]
 - [[Performance Guide]]
 - [[Using Claude Code]]
+- [[Using Codex]]
 
 **Embedding**
 - [[Embedding API]]

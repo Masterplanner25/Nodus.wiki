@@ -1,16 +1,16 @@
 # Nodus
 
-> **v4.0.0 — Preparing for PyPI release.** Opcode set frozen at BYTECODE_VERSION = 4 (47 stable opcodes). Last published PyPI release: v3.0.2.
+> **v4.0.0 - Preparing for PyPI release.** Opcode set frozen at BYTECODE_VERSION = 4 (47 stable opcodes). Last published PyPI release: v3.0.2.
 
 Nodus is a lightweight, practical scripting language implemented in Python. It targets automation, orchestration, AI agent pipelines, and embedding use cases with a clean module system, a compact standard library, a cooperative coroutine scheduler, a workflow/task-graph DSL, and a suite of AI-native primitives. The full pipeline runs from source to a bytecode-compiled stack VM in a single `pip install`.
 
 **What makes Nodus distinctive:**
-- **Coroutines and channels** built into the language — spawn tasks, send/receive on channels, run cooperative loops
-- **Workflow and goal DSL** — declare multi-step task graphs with dependencies, persistent state, and checkpoint/resume
-- **AI-native primitives** — `std:tool` (MCP-compatible tool registry), `std:identity` (trace IDs), `std:effects` (exactly-once semantics), `std:memory` (namespaced KV), `std:retry`, `std:circuit_breaker`
-- **Embeddable Python runtime** — drop `NodusRuntime` into any Python application; register host functions, sandbox execution, and receive structured results
-- **String interpolation** — `"\(expr)"` embeds any expression inline in a string literal
-- **First-class tooling** — deterministic formatter, AST viewer, bytecode disassembler, interactive debugger, DAP adapter, LSP server, and test framework all ship with the language
+- **Coroutines and channels** built into the language - spawn tasks, send/receive on channels, run cooperative loops
+- **Workflow and goal DSL** - declare multi-step task graphs with dependencies, persistent state, and checkpoint/resume
+- **AI-native primitives** - `std:tool` (MCP-compatible tool registry), `std:identity` (trace IDs), `std:effects` (exactly-once semantics), `std:memory` (namespaced KV), `std:retry`, `std:circuit_breaker`
+- **Embeddable Python runtime** - drop `NodusRuntime` into any Python application; register host functions, sandbox execution, and receive structured results
+- **String interpolation** - `"\(expr)"` embeds any expression inline in a string literal
+- **First-class tooling** - deterministic formatter, AST viewer, bytecode disassembler, interactive debugger, DAP adapter, LSP server, and test framework all ship with the language
 
 **Install:**
 ```bash
@@ -58,6 +58,8 @@ nodus run hello.nd
 | [[Debugger]] | Interactive debugger and DAP adapter |
 | [[LSP and Editor Support]] | Language server, VS Code setup |
 | [[Performance Guide]] | Profiler, sandbox limits, optimization tips |
+| [[Using Claude Code]] | Claude-specific Nodus skill and project template |
+| [[Using Codex]] | Codex-specific skill folder and AGENTS.md template |
 
 ### Embedding
 | Page | Description |

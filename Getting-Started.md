@@ -1,6 +1,6 @@
 # Getting Started
 
-> **v4.0.0 — Preparing for PyPI release.** Core language syntax, the VM execution model, and the `NodusRuntime` embedding API are stable.
+> **v4.0.0 - Preparing for PyPI release.** Core language syntax, the VM execution model, and the `NodusRuntime` embedding API are stable.
 
 ## Prerequisites
 
@@ -94,7 +94,7 @@ myproject/
     index.nd
 ```
 
-`math.nd` — exports reusable functions:
+`math.nd` - exports reusable functions:
 
 ```nd
 export fn square(x) {
@@ -110,7 +110,7 @@ export fn sum_list(nums) {
 }
 ```
 
-`utils/index.nd` — a package folder with `index.nd` as the entrypoint:
+`utils/index.nd` - a package folder with `index.nd` as the entrypoint:
 
 ```nd
 import { repeat } from "std:strings"
@@ -120,7 +120,7 @@ export fn format_result(label, value) {
 }
 ```
 
-`main.nd` — the entrypoint:
+`main.nd` - the entrypoint:
 
 ```nd
 import { sum_list, square } from "./math.nd"
@@ -151,10 +151,15 @@ nodus check script.nd    # 2. validate
 nodus run script.nd      # 3. run
 ```
 
+## AI Assistant Setup
+
+- [[Using Claude Code]] - install the Claude skill and CLAUDE.md template
+- [[Using Codex]] - install the Codex skill folder and AGENTS.md template
+
 ## Next Steps
 
-- [[Language Overview]] — what kind of language Nodus is
-- [[Syntax Reference]] — complete syntax reference
-- [[Modules and Imports]] — the full module system
-- [[Error Handling]] — try/catch/finally
-- [[Package Manager]] — external dependencies
+- [[Language Overview]] - what kind of language Nodus is
+- [[Syntax Reference]] - complete syntax reference
+- [[Modules and Imports]] - the full module system
+- [[Error Handling]] - try/catch/finally
+- [[Package Manager]] - external dependencies
