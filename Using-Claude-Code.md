@@ -1,0 +1,67 @@
+# Using Claude Code with Nodus
+
+A language skill for [Claude Code](https://claude.ai/code) is available that teaches Claude the idioms, gotchas, and workflow patterns specific to Nodus v4. Install it once; Claude applies Nodus-specific rules automatically for the rest of your session.
+
+## Installation
+
+1. Download [`nodus.skill`](https://github.com/Masterplanner25/nodus-lang/raw/main/skills/nodus.skill) from the Nodus GitHub repo.
+2. Create (or open) your project's `.claude/commands/` directory.
+3. Drop `nodus.skill` inside it.
+4. Open Claude Code in your project — the skill activates automatically.
+
+```bash
+mkdir -p .claude/commands
+curl -L https://github.com/Masterplanner25/nodus-lang/raw/main/skills/nodus.skill \
+     -o .claude/commands/nodus.skill
+```
+
+The skill is active for any session opened inside that project directory.
+
+## What the skill covers
+
+The skill is built from the Nodus v4 source and test suite — every example in it was executed before inclusion. It teaches Claude:
+
+**Language rules**
+- Record vs map distinction — when to use dot access vs bracket access, and the exact runtime errors each mixing mistake produces
+- The closure outer-let restriction and the map-as-shared-state workaround
+- No `+=` — always `x = x + 1i`
+- `print()` is single-argument — use `\(expr)` interpolation for multi-value output
+- List literals cannot span newlines — use `list_push()` to build complex lists
+
+**Coroutines and channels**
+- `spawn()` takes a coroutine value, not a function literal (`coroutine(fn() {...})` first)
+- Channels are language built-ins — `channel()`, `send()`, `recv()`, `close()` — no import needed
+- The 200ms default execution deadline and how to override it (`--time-limit N` or `NodusRuntime(timeout_ms=None)`)
+
+**Workflows**
+- Results are maps — always bracket notation: `r["steps"]["step_name"]`
+- Step results must be JSON-serializable — return maps (`{"k": v}`), not records (`{k: v}`)
+- `checkpoint` is valid inside step bodies only
+- `retry_delay_ms > 0` makes retries async — use `try/catch` inside the step body for synchronous retry
+
+**Standard library**
+- All 19 stdlib modules with return type gotchas
+- `json.parse()` returns a map (not a record) — bracket access only
+- `hash.sha256(x)` returns a hash object — call `.to_hex()` to get a string
+- `len()` returns `int`, not `float`
+
+**20 contrast pairs** showing Python-shaped code vs idiomatic Nodus (counter increment, mutable closures, async patterns, workflow results, hashing, tool naming, and more).
+
+**15 verified complete programs** covering: hello world, recursion, records vs maps, error handling, collections, string manipulation, JSON round-trip, linear workflow, parallel steps, producer-consumer channels, generators, record-with-methods, hashing, in-memory session store, and a full ETL pipeline.
+
+## Numeric literals note
+
+Bare numbers are floats: `42` → `type()` returns `"float"`, `str(42)` → `"42.0"`.  
+Use the `i` suffix for integers: `42i` → `type()` returns `"int"`, `str(42i)` → `"42"`.  
+Use integers for counters, indices, and workflow state — floats for measurements.
+
+## Requirements
+
+- Claude Code (CLI or desktop app)
+- Nodus v4.0.0+ (`pip install nodus-lang`)
+
+The skill file is a single `.skill` Markdown file — no additional dependencies.
+
+## Updating
+
+When a new Nodus release ships, download the updated `nodus.skill` from the [latest GitHub release](https://github.com/Masterplanner25/nodus-lang/releases/latest) and replace the old file in `.claude/commands/`.

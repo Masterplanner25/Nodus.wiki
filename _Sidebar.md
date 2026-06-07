@@ -21,6 +21,7 @@
 - [[Debugger]]
 - [[LSP and Editor Support]]
 - [[Performance Guide]]
+- [[Using Claude Code]]
 
 **Embedding**
 - [[Embedding API]]
