@@ -4,9 +4,44 @@ All notable changes to Nodus are documented here.
 
 ---
 
+## v4.0.2 — Released 2026-06-10
+
+> Current stable. Install: `pip install nodus-lang`. Full 35-package ecosystem live.
+
+### Fixed
+
+- **#207/#208 (`@exactly_once` broken):** Idempotency not enforced; return value always nil.
+- **#209 (`allowed_commands` not enforced):** Blocked binaries ran freely in embedded mode.
+- **#210 (`@retry` silent skip):** Function body ran 0 times when nodus-retry was missing.
+- **#212 (`event_sinks` never fires):** Sink callable wired but never called.
+
+### Added
+
+- **#211 (trailing comma):** `[1i, 2i,]` is now valid syntax in list/map literals and calls.
+- **#213 (`channel()` docs):** Correct positional API documented (`channel(2i)` not `channel(maxsize=N)`).
+
+---
+
+## v4.0.1 — Released 2026-06-10
+
+> Patch release. Install: `pip install nodus-lang==4.0.1`.
+
+### Added
+
+- **`@exactly_once` / `@retry` decorators** — idempotency and retry as first-class annotations.
+- **`+=`, `-=`, `*=`, `/=` compound assignment** operators.
+- **Multiline expressions** — list literals and function calls can now span lines.
+- **`std:math` bit ops** — `math.bit_and`, `math.bit_or`, `math.bit_xor`, `math.bit_not`, `math.bit_shift_left`, `math.bit_shift_right`.
+- **`allowed_commands` / `allowed_hosts` sandbox allowlists** — embedding API and CLI.
+- **`event_sinks` / `coroutine_timeout_ms` / `get_execution_stats`** — embedding API additions.
+- **`clear_shared_state()`** — runtime state reset.
+- **Bounded channels** — `channel(N)` creates a channel with capacity N.
+
+---
+
 ## v4.0.0 — Released 2026-06-04
 
-> Published to PyPI. Install: `pip install nodus-lang==4.0.0`. The 29-package companion ecosystem is publishing over 3–4 weeks; 12 packages are already live.
+> Published to PyPI. 35-package companion ecosystem now fully live.
 
 ### Added (Phase 6 — AI-native primitives)
 

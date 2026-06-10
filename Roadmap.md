@@ -1,10 +1,18 @@
 # Roadmap
 
-Nodus v4.0.0 is released. Published to PyPI on 2026-06-04.
+Nodus v4.0.2 is the current stable release. Full 35-package ecosystem live on PyPI.
+
+## v4.0.2 — Released 2026-06-10 (current stable)
+
+`pip install nodus-lang`. Bug fixes from the v4.0.1 stress eval: `@exactly_once` idempotency, `allowed_commands` enforcement, `@retry` silent-skip, `event_sinks` callable wiring, trailing-comma syntax. No bytecode break.
+
+## v4.0.1 — Released 2026-06-10
+
+Patch: `@exactly_once`/`@retry` decorators, compound assignment, multiline expressions, `std:math` bit ops, sandbox allowlists, embedding API additions, bounded channels.
 
 ## v4.0.0 — Released 2026-06-04
 
-`pip install nodus-lang==4.0.0`. Language feature-complete. The 29-package companion ecosystem is publishing over 3–4 weeks; 12 packages are already live on PyPI.
+`pip install nodus-lang==4.0.0`. Language feature-complete. 35-package companion ecosystem fully published.
 
 | Goal | Status |
 |---|---|
@@ -19,7 +27,7 @@ Nodus v4.0.0 is released. Published to PyPI on 2026-06-04.
 | HandlerContract / effects vocabulary on tool.register() | ✅ |
 | Doc-vs-code gate (`tools/nodus_gate`) | ✅ |
 | Creator validation (Gate 10) | ✅ |
-| 29-package companion ecosystem (nodus-mcp, nodus-sdk, nodus-store-sql, etc.) | ✅ Prepared |
+| 35-package companion ecosystem (nodus-mcp, nodus-sdk, nodus-store-sql, etc.) | ✅ Published |
 
 ### Breaking Changes in v4.0 (from v3.0.2)
 
