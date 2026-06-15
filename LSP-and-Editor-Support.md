@@ -96,35 +96,37 @@ nodus lsp
 
 The server reads from stdin and writes to stdout using JSON-RPC with `Content-Length` headers.
 
-## VS Code Setup
+## VS Code Extension
 
-Add to your VS Code settings:
+The official **nodus-lang** VS Code extension provides full IDE support for `.nd` files.
+Install it from a VSIX or, when published, from the VS Code Marketplace.
 
-```json
-{
-  "nodus.languageServer.command": "nodus",
-  "nodus.languageServer.args": ["lsp"]
-}
-```
+**What the extension provides:**
 
-Or with a custom client launcher (e.g. via `tasks.json`):
+| Feature | How |
+|---------|-----|
+| Syntax highlighting | TextMate grammar |
+| 23 code snippets | `fn`, `workflow`, `step`, `tryc`, `spawn`, … |
+| Diagnostics (squiggles) | `nodus check` fallback + LSP `publishDiagnostics` |
+| Run file | `Ctrl+Alt+N` — runs in integrated terminal |
+| Format file | Command Palette → Nodus: Format File |
+| DAP debugger | `Ctrl+Alt+D` / `F5` — step-through via `nodus dap` |
+| Hover docs | variable type and function signature on mouse-over |
+| Go to Definition | `F12` — jumps to definition site |
+| Completions | `Ctrl+Space` — functions, variables, keywords, stdlib modules |
 
-```json
-{
-  "command": "nodus",
-  "args": ["lsp"]
-}
-```
+The LSP features (hover, definition, completions) are powered by `nodus lsp` running
+as a subprocess over stdio. The extension starts it automatically when a `.nd` file is opened.
 
-## Syntax Highlighting and Snippets
+**Key settings:**
 
-Nodus ships baseline editor support:
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `nodus.executablePath` | `nodus` | Path to the nodus executable |
+| `nodus.reuseTerminal` | `false` | Reuse Run terminal between runs |
+| `nodus.lspCommand` | `[]` | Override LSP command (array); empty = use `executablePath lsp` |
 
-- TextMate grammar for syntax highlighting
-- VS Code-compatible snippets
-- Editor support files: `tools/vscode/`
-
-Documentation: `docs/tooling/EDITOR_SUPPORT.md` in the repository.
+**Source:** `github.com/Masterplanner25/nodus-vscode`
 
 ## Design Notes
 
