@@ -4,9 +4,63 @@ All notable changes to Nodus are documented here.
 
 ---
 
+## v4.0.5 — Released 2026-06-15
+
+> Current stable. Install: `pip install nodus-lang`.
+
+### Stability graduations
+
+- `spawn`, `coroutine`, `channel`: Experimental → Mostly Stable
+- `workflow`, `goal`, `step`: Experimental → Mostly Stable
+- `yield expr`: Mostly Stable → Stable
+- Language Stability Index updated; string interpolation corrected to Stable; compound assignment row added; coverage gate updated to 70%
+
+### Companion tooling
+
+- **nodus-vscode v0.1.0** — VS Code extension (Marketplace: MasterplanInfiniteWeave)
+- **nodus-jupyter v0.1.0** — Jupyter kernel (`pip install nodus-jupyter`)
+- **nodus-mcp-server** — Standalone MCP tool server (GitHub)
+- **nodus-run-action v1.0.0** — GitHub Action (`uses: Masterplanner25/nodus-run-action@v1`)
+- **nodus-adapter-base v0.1.0** — Channel adapter base (`pip install nodus-adapter-base`)
+
+---
+
+## v4.0.4 — Released 2026-06-13
+
+> Patch release. Install: `pip install nodus-lang==4.0.4`.
+
+### Fixed
+
+- **#254 (`identity.session_id()` nil in child VMs):** `module.py` now propagates `session_id` to child VMs alongside `trace_id`.
+- **#255 (retry stderr noise on eventual success):** Per-attempt error trace suppressed when a step will be retried; only printed on permanent failure.
+
+---
+
+## v4.0.3 — Released 2026-06-11
+
+> Patch release. Install: `pip install nodus-lang==4.0.3`.
+
+### Fixed (9 bugs from Sentinel evaluation against v4.0.2)
+
+- **#225** `tool.register` in imported module → re-execution storm
+- **#226** `step with { retries: N }` no-ops under `nodus run`
+- **#227** State vars invisible in string interpolation
+- **#228** `let` in `for` loop — no per-iteration binding
+- **#229** `run_loop()` swallows coroutine errors
+- **#230** `tool.register` JSON-Schema form crashes at invoke
+- **#231** `time.format()` garbled with strftime tokens
+- **#232** `nodus test` UnicodeEncodeError on Windows
+- **#233** `nodus test` rejects `../lib/x` from tests/ subdir
+
+### Added
+
+- **#252** Stdlib contract test suite (87 tests, `NODUS_RUN_CONTRACTS=1`)
+
+---
+
 ## v4.0.2 — Released 2026-06-10
 
-> Current stable. Install: `pip install nodus-lang`. Full 35-package ecosystem live.
+> Patch release. Install: `pip install nodus-lang==4.0.2`. Full 35-package ecosystem live.
 
 ### Fixed
 

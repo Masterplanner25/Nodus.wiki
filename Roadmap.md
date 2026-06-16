@@ -1,8 +1,20 @@
 # Roadmap
 
-Nodus v4.0.2 is the current stable release. Full 35-package ecosystem live on PyPI.
+Nodus v4.0.5 is the current stable release. Full 35-package ecosystem live on PyPI.
 
-## v4.0.2 — Released 2026-06-10 (current stable)
+## v4.0.5 — Released 2026-06-15 (current stable)
+
+Stability graduation release. `spawn`/`coroutine`/`channel` and `workflow`/`goal`/`step` promoted from Experimental to Mostly Stable in the Language Stability Index; `yield` promoted to Stable. Companion tooling published: nodus-vscode v0.1.0 (VS Code Marketplace), nodus-jupyter v0.1.0 (Jupyter kernel, PyPI), nodus-mcp-server v0.1.0 (MCP tool server), nodus-run-action v1.0.0 (GitHub Action), nodus-adapter-base v0.1.0 (PyPI).
+
+## v4.0.4 — Released 2026-06-13
+
+Patch: `identity.session_id()` nil in child VMs fixed (#254); retry stderr noise on eventual workflow success suppressed (#255).
+
+## v4.0.3 — Released 2026-06-11
+
+Nine fixes from the Sentinel evaluation against v4.0.2: tool.register re-execution storm, step retries under `nodus run`, state vars in string interpolation, per-iteration `let` bindings, `run_loop()` error swallowing, tool JSON-Schema crash, `time.format()` strftime, Windows Unicode error, `nodus test` sandbox path. Stdlib contract test suite (87 tests) added.
+
+## v4.0.2 — Released 2026-06-10
 
 `pip install nodus-lang`. Bug fixes from the v4.0.1 stress eval: `@exactly_once` idempotency, `allowed_commands` enforcement, `@retry` silent-skip, `event_sinks` callable wiring, trailing-comma syntax. No bytecode break.
 
