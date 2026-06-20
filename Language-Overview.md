@@ -69,7 +69,9 @@ source (.nd)
 - Module system (live bindings, re-exports, circular detection): **stable**
 - `try/catch/finally`: **stable**
 - String interpolation (`"\(expr)"`): **stable** (added v3.x)
-- Coroutines and channels: **experimental** (API may evolve)
+- Coroutines and channels: **Mostly Stable** (promoted v4.0.5)
+- Workflows and goals (`workflow`, `goal`, `step`): **Mostly Stable** (promoted v4.0.5)
+- `yield` expression: **Stable** (promoted v4.0.5)
 - Static type system: **experimental** (tooling-only)
 - AI-native primitives (`std:tool`, `std:identity`, `std:effects`, etc.): **experimental**
 

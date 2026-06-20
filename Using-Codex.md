@@ -38,7 +38,7 @@ The skill is distilled from the Nodus v4 source, docs, and verified examples. It
 **Language rules**
 - Record vs map distinction - when to use dot access vs bracket access, and the exact runtime errors each mixing mistake produces
 - The closure outer-let restriction and the map-as-shared-state workaround
-- No `+=` - always `x = x + 1i`
+- `+=`, `-=`, `*=`, `/=` work — use them freely; in closures use a map for shared mutable state
 - `print()` is single-argument - use `\(expr)` interpolation for multi-value output
 - List literals and function calls should stay on one line when newline termination matters
 

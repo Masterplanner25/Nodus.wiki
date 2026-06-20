@@ -87,8 +87,6 @@ let doubled = map(nums, fn(x) { return x * 2 })
 print(doubled)    // [2, 4, 6, 8, 10]
 
 let evens = filter(nums, fn(x) { return x % 2 == 0 })
-// Note: Nodus uses / for division; % is not in the language core
-// Use: x - (x / 2) * 2 for modulo, or std:math helpers
 
 let sum = reduce(nums, fn(acc, x) { return acc + x }, 0)
 print(sum)    // 15

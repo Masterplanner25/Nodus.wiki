@@ -1,6 +1,6 @@
 # Coroutines and Channels
 
-> **Status:** Experimental — the coroutine and channel API may evolve in future versions.
+> **Status:** Mostly Stable — promoted from Experimental in v4.0.5.
 
 Nodus implements a cooperative, single-threaded concurrency model. Coroutines yield control voluntarily; the scheduler runs them in round-robin order via `run_loop()`.
 

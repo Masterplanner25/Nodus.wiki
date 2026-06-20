@@ -129,7 +129,6 @@ Patch release fixing two stress-test eval bugs and a retroactively-disclosed str
 
 ### Tooling
 
-- VS Code extension (LSP + DAP wrappers)
 - REPL improvements (richer inspection, multi-module)
 
 ### Runtime

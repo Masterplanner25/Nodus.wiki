@@ -98,8 +98,8 @@ The server reads from stdin and writes to stdout using JSON-RPC with `Content-Le
 
 ## VS Code Extension
 
-The official **nodus-lang** VS Code extension provides full IDE support for `.nd` files.
-Install it from a VSIX or, when published, from the VS Code Marketplace.
+The official **nodus-vscode** extension provides full IDE support for `.nd` files.
+Install it from the VS Code Marketplace by searching for "Nodus" (publisher: `MasterplanInfiniteWeave`), or install a local VSIX during development.
 
 **What the extension provides:**
 
