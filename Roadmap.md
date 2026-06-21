@@ -1,8 +1,8 @@
 # Roadmap
 
-Nodus v4.0.5 is the current stable release. Full 35-package ecosystem live on PyPI.
+Nodus v4.0.6 is the current stable release. Full 35-package ecosystem live on PyPI.
 
-## v4.0.5 — Released 2026-06-15 (current stable)
+## v4.0.5 — Released 2026-06-15
 
 Stability graduation release. `spawn`/`coroutine`/`channel` and `workflow`/`goal`/`step` promoted from Experimental to Mostly Stable in the Language Stability Index; `yield` promoted to Stable. Companion tooling published: nodus-vscode v0.1.0 (VS Code Marketplace), nodus-jupyter v0.1.0 (Jupyter kernel, PyPI), nodus-mcp-server v0.1.0 (MCP tool server), nodus-run-action v1.0.0 (GitHub Action), nodus-adapter-base v0.1.0 (PyPI).
 

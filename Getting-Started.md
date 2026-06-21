@@ -1,6 +1,6 @@
 # Getting Started
 
-> **v4.0.5 — stable on PyPI.** Core language syntax, the VM execution model, and the `NodusRuntime` embedding API are stable and published.
+> **v4.0.6 — stable on PyPI.** Core language syntax, the VM execution model, and the `NodusRuntime` embedding API are stable and published.
 
 ## Prerequisites
 
