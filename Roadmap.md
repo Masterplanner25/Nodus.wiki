@@ -1,6 +1,18 @@
 # Roadmap
 
-Nodus v4.0.6 is the current stable release. Full 35-package ecosystem live on PyPI.
+Nodus v4.0.8 is the current stable release. Full 35-package ecosystem live on PyPI.
+
+## v4.0.8 — Released 2026-06-25
+
+Patch: stdlib async wrappers (`http.get_async`, `subprocess.run_async`) now genuinely overlap instead of falling back to sync (ASYNC-MOD-001, #105).
+
+## v4.0.7 — Released 2026-06-21
+
+Patch: cross-process workflow resume re-binds module imports (REHYDRATE-001, #285).
+
+## v4.0.6 — Released 2026-06-20
+
+Patch: `@retry` annotation no-op fixed (COMPILER-001, #267); spurious "spawned task never executed" warning fixed (WARN-001, #268); `nodus serve`/`worker --help` print usage.
 
 ## v4.0.5 — Released 2026-06-15
 
@@ -52,7 +64,7 @@ Patch: `@exactly_once`/`@retry` decorators, compound assignment, multiline expre
 
 ---
 
-## v3.0.2 — 2026-05-25 (Last published PyPI release) ✅
+## v3.0.2 — 2026-05-25 ✅
 
 Patch release fixing two stress-test eval bugs and a retroactively-disclosed strings.split error message.
 

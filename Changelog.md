@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes to Nodus are documented here.
+All notable changes to Nodus are documented here. The canonical, complete history for the v4.0.x line lives in the [repository CHANGELOG](https://github.com/Masterplanner25/Nodus/blob/main/CHANGELOG.md).
 
 ---
+
+## v4.0.8 — 2026-06-25
+
+### Fixed
+
+- Stdlib async wrappers (`http.get_async`, `subprocess.run_async`) called from a scheduler coroutine now genuinely overlap instead of silently falling back to synchronous execution (ASYNC-MOD-001, #105). No bytecode break.
 
 ## v4.0.5 — Released 2026-06-15
 
@@ -138,7 +144,7 @@ All notable changes to Nodus are documented here.
 
 ---
 
-## v3.0.2 — 2026-05-25 (Last published PyPI release)
+## v3.0.2 — 2026-05-25
 
 ### Fixed
 
