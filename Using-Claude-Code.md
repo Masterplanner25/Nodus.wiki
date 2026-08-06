@@ -50,7 +50,7 @@ The skill is built from the Nodus v4 source and test suite - every example in it
 - `retry_delay_ms > 0` makes retries async - use `try/catch` inside the step body for synchronous retry
 
 **Standard library**
-- All 19 stdlib modules with return type gotchas
+- The stdlib module surface with return-type gotchas
 - `json.parse()` returns a map (not a record) - bracket access only
 - `hash.sha256(x)` returns a hash object - call `.to_hex()` to get a string
 - `len()` returns `int`, not `float`
@@ -68,7 +68,7 @@ Use integers for counters, indices, and workflow state - floats for measurements
 ## Requirements
 
 - Claude Code (CLI or desktop app)
-- Nodus v4.0.0+ (`pip install nodus-lang`)
+- Nodus v4.1.0+ (`pip install nodus-lang`)
 
 The skill file is a single `.skill` Markdown file - no additional dependencies.
 

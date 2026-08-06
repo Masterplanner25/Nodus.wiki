@@ -1,6 +1,21 @@
 # Roadmap
 
-Nodus v4.0.8 is the current stable release. Full 35-package ecosystem live on PyPI.
+Nodus v4.1.1 is the current stable release. Full 32-package companion ecosystem live on PyPI (33 projects counting `nodus-lang`).
+
+## v4.1.1 — Released 2026-08-05
+
+Patch: a closure passed to a module function **inside a list, map, or record** ran against the module's bytecode instead of the caller's — `Stack underflow` under the CLI, a silent no-op under `NodusRuntime` (ASYNC-MOD-003, #339). This affected every `.nd` library taking callbacks in a container, not just the stdlib. `std:async.parallel` and `std:async.series` work as a result; `worker_pool` and `pipeline` remain broken (#339 stays open).
+
+## v4.1.0 — Released 2026-07-10
+
+Minor: first new language syntax since v4.0.
+
+- **`match` expression** for value dispatch (#308)
+- **`break` / `continue`** in every loop form (#309)
+- `agent_call_async` / `agent.call_async` so agent fan-out overlaps (#294)
+- Workflow/goal `after` cycles rejected when the graph is built (#323); resume no longer re-executes the workflow or clobbers the caller (#322, #328); async fan-out shares one HTTP client (#295)
+
+Backward-compatible; no bytecode break.
 
 ## v4.0.8 — Released 2026-06-25
 

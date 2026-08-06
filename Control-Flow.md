@@ -45,6 +45,109 @@ for fruit in fruits {
 
 Works with lists by default. Records can implement the iterator protocol to be iterable.
 
+## break / continue
+
+*Added in v4.1.0 (#309).* Both work in every loop form — `while`, C-style
+`for`, and `for … in`. `break` exits the innermost loop; `continue` skips to
+the next iteration.
+
+```nd
+let i = 0
+while (i < 10) {
+    i = i + 1
+    if (i == 3) { continue }
+    if (i == 6) { break }
+    print(i)
+}
+```
+
+```
+1.0
+2.0
+4.0
+5.0
+```
+
+In a C-style `for`, `continue` still runs the increment clause, matching C
+semantics:
+
+```nd
+for (let j = 0; j < 5; j = j + 1) {
+    if (j == 1) { continue }
+    if (j == 3) { break }
+    print("for: " + str(j))
+}
+```
+
+```
+for: 0.0
+for: 2.0
+```
+
+Two compile-time errors:
+
+- `break` or `continue` outside any loop — `'break' outside a loop`.
+- Either statement jumping out across a `try`/`catch`/`finally` boundary —
+  `'break' cannot cross a try/catch/finally boundary`. A loop entirely *inside*
+  a `try` is fine; it is escaping the handler that is rejected, because that
+  would strand the runtime's exception-handler stack.
+
+Breaking out of a `for … in` pops the live iterator, so code after the loop
+runs on a clean stack. No new opcodes were added; `BYTECODE_VERSION` is
+unchanged.
+
+## match (value dispatch)
+
+*Added in v4.1.0 (#308).* `match` is an **expression**, so it can be a `let`
+right-hand side, a `return` value, a call argument, or nested inside another
+`match`.
+
+```nd
+fn http_label(code) {
+    return match code {
+        200i => "ok",
+        404i => "not found",
+        500i => "server error",
+        _ => "unknown",
+    }
+}
+
+print(http_label(404i))
+print(http_label(302i))
+```
+
+```
+not found
+unknown
+```
+
+Rules:
+
+- Arms are compared with `==`, and the first match wins.
+- `_` is the catch-all and must be the last arm.
+- A scrutinee matching no arm with no `_` present raises at runtime.
+- **Value matching only** — there is no destructuring or binding of matched
+  parts yet, which is why the surface is Mostly Stable rather than Stable.
+
+An arm body is an expression, a `{ … }` block whose final expression is the
+arm's value, or a bare `throw` / `return`:
+
+```nd
+let size = match "m" {
+    "s" => { let base = 10i; base },
+    "m" => { let base = 20i; base },
+    _ => 0i,
+}
+print(size)
+```
+
+```
+20
+```
+
+Prefer `match` over a stacked `if`/`else if` chain wherever every branch tests
+the same value against constants.
+
 ## Iteration Protocol
 
 Records can define `__iter__` and `__next__` to be usable in `for ... in` loops:

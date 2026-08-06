@@ -69,7 +69,7 @@ Use integers for counters, indices, and workflow state - floats for measurements
 ## Requirements
 
 - Codex
-- Nodus v4.0.0+ (`pip install nodus-lang`)
+- Nodus v4.1.0+ (`pip install nodus-lang`)
 
 The skill is a normal Codex skill folder with `SKILL.md`, `agents/openai.yaml`, and reference files.
 

@@ -4,6 +4,35 @@ All notable changes to Nodus are documented here. The canonical, complete histor
 
 ---
 
+## v4.1.1 — 2026-08-05
+
+> Patch release. Install: `pip install nodus-lang==4.1.1`.
+
+### Fixed
+
+- **Closures crossing the module boundary (ASYNC-MOD-003, #339).** A module function runs in a detached VM whose `code` is the module's bytecode. Top-level `Closure` arguments were wrapped so they dispatched back through the caller, but a closure nested **inside a list, map, or record** was not — so its address, an index into the *caller's* bytecode, was executed against the *module's* instructions. Under the CLI that raised `Stack underflow`; under `NodusRuntime` the task body silently never ran and `ok` was still `True`. Any `.nd` library taking callbacks in a container was affected, not just the stdlib.
+- `std:async.parallel` and `std:async.series` work as documented as a result — including with pre-built coroutines and with tasks that `sleep()`.
+
+### Known
+
+- `std:async.worker_pool` and `std:async.pipeline` are still non-functional (#339 remains open). They spawn coroutines onto the detached VM's own scheduler, which nothing drives, so work is silently dropped. Use the `coroutine()` / `spawn()` / `run_loop()` built-ins directly.
+
+## v4.1.0 — 2026-07-10
+
+> Minor release. Install: `pip install nodus-lang==4.1.0`. First new language syntax since v4.0.
+
+### Added
+
+- **`match` expression (#308)** — value dispatch. Arms compare with `==`, first match wins, `_` is the catch-all and must be last. It is an expression, so it composes as a `let` RHS, a `return` value, or nested in another `match`. Value matching only; no destructuring or binding patterns yet.
+- **`break` and `continue` (#309)** — both work in `while`, C-style `for`, and `for … in`. `continue` still runs a C-style `for`'s increment. Compile-time error outside a loop, or when crossing a `try`/`catch`/`finally` boundary. No new opcodes.
+- `agent_call_async` / `agent.call_async` — agent fan-out overlaps instead of serializing (#294).
+
+### Fixed
+
+- Workflow/goal `after` cycles are rejected when the graph is built; `run_workflow()` returns an err record with `kind = "workflow_error"` (#323).
+- Workflow resume no longer re-executes the workflow or clobbers the caller's VM (#322, #328).
+- Async fan-out shares one HTTP client (#295).
+
 ## v4.0.8 — 2026-06-25
 
 ### Fixed

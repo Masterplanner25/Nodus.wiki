@@ -18,8 +18,8 @@ Built-in functions are always available — no import needed.
 |---|---|
 | `print(x)` | Print value to stdout. Accepts exactly one argument — use string interpolation or `str()` to combine values. |
 | `str(x)` | Convert any value to its string representation |
-| `type(x)` | Return type name: `"nil"`, `"bool"`, `"number"`, `"int"`, `"string"`, `"list"`, `"map"`, `"record"`, `"function"`, `"error"` |
-| `len(x)` | Length of list or string (returns a float) |
+| `type(x)` | Return type name: `"nil"`, `"bool"`, `"float"`, `"int"`, `"string"`, `"list"`, `"map"`, `"record"`, `"function"`, `"error"`. A bare numeric literal is `"float"`, not `"number"` |
+| `len(x)` | Length of list or string. Returns an **`int`** — it returned a float in v3, changed in v4.0 |
 | `has_key(map, key)` | `true` if `key` is present in `map` (O(1)) |
 | `keys(map)` | List of all keys in a map |
 | `values(map)` | List of all values in a map |
@@ -129,8 +129,8 @@ import "std:math" as math
 | `abs(x)` | Absolute value |
 | `min(a, b)` | Minimum of two values |
 | `max(a, b)` | Maximum of two values |
-| `floor(x)` | Floor (round down) |
-| `ceil(x)` | Ceiling (round up) |
+| `floor(x)` | Floor (round down). Returns an **`int`** |
+| `ceil(x)` | Ceiling (round up). Returns an **`int`** |
 | `sqrt(x)` | Square root |
 | `pow(base, exp)` | Exponentiation |
 | `random()` | Random float in [0, 1) |

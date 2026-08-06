@@ -1,6 +1,6 @@
 # Nodus
 
-> **v4.0.8 — stable on PyPI.** `pip install nodus-lang` · Full 35-package ecosystem live: `pip install nodus-sdk[agent,sql,fastapi]`
+> **v4.1.1 — stable on PyPI.** `pip install nodus-lang` · Full 32-package companion ecosystem live: `pip install nodus-sdk[agent,sql,fastapi]`
 
 Nodus is a lightweight, practical scripting language implemented in Python. It targets automation, orchestration, AI agent pipelines, and embedding use cases with a clean module system, a compact standard library, a cooperative coroutine scheduler, a workflow/task-graph DSL, and a suite of AI-native primitives. The full pipeline runs from source to a bytecode-compiled stack VM in a single `pip install`.
 

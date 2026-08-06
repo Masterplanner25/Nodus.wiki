@@ -72,6 +72,8 @@ source (.nd)
 - Coroutines and channels: **Mostly Stable** (promoted v4.0.5)
 - Workflows and goals (`workflow`, `goal`, `step`): **Mostly Stable** (promoted v4.0.5)
 - `yield` expression: **Stable** (promoted v4.0.5)
+- `break` / `continue`: **Mostly Stable** (added v4.1.0)
+- `match` expression: **Mostly Stable** (added v4.1.0) — value matching only; destructuring/binding patterns would extend the surface, so it is not yet Stable
 - Static type system: **experimental** (tooling-only)
 - AI-native primitives (`std:tool`, `std:identity`, `std:effects`, etc.): **experimental**
 

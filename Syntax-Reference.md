@@ -1,6 +1,6 @@
 # Syntax Reference
 
-Complete reference for Nodus v4.0 syntax. Nodus source files use the `.nd` extension.
+Complete reference for Nodus v4.1 syntax. Nodus source files use the `.nd` extension.
 
 ## Literals
 
@@ -144,6 +144,36 @@ let nums = [1, 2, 3]
 for n in nums {
     print(n)
 }
+```
+
+### break / continue
+
+*v4.1.0+.* Valid in every loop form.
+
+```nd
+for n in [1, 2, 3, 4, 5] {
+    if (n == 2) { continue }
+    if (n == 4) { break }
+    print(n)
+}
+```
+
+Compile-time error outside a loop, or when crossing a `try`/`catch`/`finally`
+boundary.
+
+### match
+
+*v4.1.0+.* An expression. Arms compare with `==`, first match wins, `_` must be
+last. Value matching only — no destructuring.
+
+```nd
+let code = 404i
+let label = match code {
+    200i => "ok",
+    404i => "not found",
+    _ => "unknown",
+}
+print(label)     // not found
 ```
 
 See [[Control Flow]] for full details and the iterator protocol.
