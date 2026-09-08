@@ -20,38 +20,109 @@ result = rt.run_source('print("hello from Nodus")')
 print(result["stdout"])    # "hello from Nodus\n"
 ```
 
-> **Important — default timeout:** `NodusRuntime()` with no arguments applies a
-> **200ms wall-clock deadline**. Any coroutine or workflow that sleeps more than
-> 200ms total will be killed. For servers, MCP hosts, or anything with async
-> operations, always disable the timeout explicitly:
+> **Important — an embedded runtime denies subprocess, network and environment
+> access by default.** This changed in **v5.0.0** and is the one breaking change
+> in that major. A bare `NodusRuntime()` cannot shell out, open a socket, or read
+> the process environment; grant what you need explicitly:
 >
 > ```python
-> rt = NodusRuntime(timeout_ms=None, max_steps=None)
+> rt = NodusRuntime(allow_subprocess=True, allow_network=True)
 > ```
+>
+> `nodus run` and the rest of the CLI are deliberately unaffected — the domain
+> deny-by-default protects is work you did not fully author, and a developer
+> running a script they just wrote is not that.
+>
+> `allowed_paths` was already a CWD jail before this and still is: unset means
+> the current working directory, **not** unrestricted.
+>
+> **The old 200 ms default timeout is gone.** `timeout_ms` defaults to `None`,
+> so no wall-clock deadline is applied unless you ask for one. Advice to pass
+> `timeout_ms=None` predates that fix and is now a no-op.
 
 ## NodusRuntime Constructor
 
+The constructor takes 27 keyword arguments. The ones most embedders touch:
+
 ```python
 NodusRuntime(
-    max_steps=None,
+    # limits
+    max_steps=10_000_000,
     timeout_ms=None,
-    max_stdout_chars=None,
-    project_root=None,
-    allowed_paths=None,
-    allow_input=False,
+    max_stdout_chars=20_000,
     max_frames=None,
+    max_memory_mb=None,
+    coroutine_timeout_ms=None,
+
+    # capabilities -- all three deny by default since v5.0.0
+    allow_subprocess=False,
+    allow_network=False,
+    allow_env=False,
+    allow_input=False,
+    allowed_commands=None,
+    allowed_hosts=None,
+
+    # filesystem
+    project_root=None,
+    allowed_paths=...,      # unset = a jail on the current working directory
+    writable_paths=None,
+
+    # per-runtime state and services
+    share_process_state=False,
+    memory_store=None,
+    agent_registry=None,
+    agent_timeout_ms=None,
+    workflow_runner=None,
+    worker_dispatcher=None,
+    persist_workflow_source=True,
+
+    # policy and observability
+    capability_policy=None,
+    approval_channel=None,
+    extensions=None,
+    event_sinks=None,
+    on_error=None,
 )
 ```
 
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `max_steps` | `int \| None` | `MAX_STEPS` | Max VM instructions per execution. Raises `RuntimeLimitExceeded` when exceeded. `None` = unlimited. |
-| `timeout_ms` | `int \| None` | `EXECUTION_TIMEOUT_MS` | Wall-clock timeout in milliseconds. `None` = no timeout. |
-| `max_stdout_chars` | `int \| None` | `MAX_STDOUT_CHARS` | Max captured stdout characters. Output beyond this limit is silently truncated. |
-| `project_root` | `str \| None` | `None` | Absolute path used by the module loader to resolve non-relative imports. |
-| `allowed_paths` | `list[str] \| None` | `None` | Directories the script may access via filesystem builtins. `None` = unrestricted. |
-| `allow_input` | `bool` | `False` | Whether `input()` is permitted. When `False`, `input()` raises a sandbox error. |
-| `max_frames` | `int \| None` | `None` | Max call stack depth. Prevents runaway recursion. `None` uses the VM hard backstop. |
+**Do not add `**kwargs` to this signature, and keep the confinement flags
+keyword-only.** Both are load-bearing and pinned by test: with a catch-all, a
+renamed flag is silently swallowed and the guest runs unconfined while every
+mock-based test on the embedder's side stays green.
+
+| Parameter | Default | Description |
+|---|---|---|
+| `max_steps` | `10_000_000` | Max VM instructions per execution. Raises `RuntimeLimitExceeded`. `None` = unlimited. |
+| `timeout_ms` | `None` | Wall-clock deadline in ms. **`None` since the EMBED-001 fix** — no deadline unless asked for. |
+| `max_stdout_chars` | `20_000` | Max captured stdout. Output beyond it is silently truncated. |
+| `max_frames` | `None` | Max call stack depth. `None` still applies the 10,000-frame backstop, so runaway recursion raises `Call stack overflow` rather than growing until the OS kills the process. |
+| `max_memory_mb` | `None` | Memory ceiling for the run. |
+| `coroutine_timeout_ms` | `None` | Per-coroutine deadline. |
+| `allow_subprocess` | **`False`** | Shell out. Denied by default since v5.0.0. |
+| `allow_network` | **`False`** | Open sockets. Denied by default since v5.0.0. |
+| `allow_env` | **`False`** | Read the process environment. Denied by default since v5.0.0. |
+| `allow_input` | `False` | Whether `input()` is permitted. |
+| `allowed_commands` | `None` | Narrows `allow_subprocess` to a named set. |
+| `allowed_hosts` | `None` | Narrows `allow_network` to a named set. |
+| `project_root` | `None` | Absolute path the module loader resolves non-relative imports against. |
+| `allowed_paths` | *(unset)* | Directories the script may read. **Unset is a jail on the current working directory, not unrestricted.** |
+| `writable_paths` | `None` | Directories the script may write, if narrower than `allowed_paths`. |
+| `share_process_state` | `False` | Share the process-global memory store. Off since v5.0.3: two runtimes in one process no longer share memory, because a guest writes it and a shared store was a channel between tenants. |
+| `memory_store` | `None` | Inject a specific memory store. |
+| `agent_registry` | `None` | Scope the agent registry per tenant. Agents are deliberately *not* isolated by default — a guest cannot register one, so a shared registry only holds what the host put there. |
+| `agent_timeout_ms` | `None` | Bounds a host agent handler. Stops the **wait**, not the handler: arbitrary Python cannot be preempted, so the handler is abandoned on a daemon thread and recorded. |
+| `workflow_runner` | `None` | Give the runtime its own runner instead of the process-global one. |
+| `worker_dispatcher` | `None` | Custom worker dispatch. |
+| `persist_workflow_source` | `True` | Persist a run's source so a resume can rebuild it. |
+| `capability_policy` | `None` | Optional three-valued `allow \| ask \| deny` policy consulted at the host boundary. `ask` with no `approval_channel` denies. |
+| `approval_channel` | `None` | Where an `ask` decision goes. |
+| `extensions` | `None` | Extension names to load. |
+| `event_sinks` | `None` | Runtime event sinks. A plain callable works. |
+| `on_error` | `None` | Error hook. |
+
+> The **Floor** (`DEFAULT_FLOOR`) sits under all of this and cannot be overridden
+> — a policy that allows everything still cannot let a program write into
+> `.nodus/`, the runtime's own state. Reads are untouched.
 
 ## Methods
 

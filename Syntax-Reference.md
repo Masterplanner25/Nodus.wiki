@@ -1,6 +1,6 @@
 # Syntax Reference
 
-Complete reference for Nodus v4.1 syntax. Nodus source files use the `.nd` extension.
+Complete reference for Nodus v5.12 syntax. Nodus source files use the `.nd` extension.
 
 ## Literals
 

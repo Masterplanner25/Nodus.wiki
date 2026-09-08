@@ -2,7 +2,7 @@
 
 See also: [[Using Codex]]
 
-A language skill for [Claude Code](https://claude.ai/code) is available that teaches Claude the idioms, gotchas, and workflow patterns specific to Nodus v4. Install it once; Claude applies Nodus-specific rules automatically for the rest of your session.
+A language skill for [Claude Code](https://claude.ai/code) is available that teaches Claude the idioms, gotchas, and workflow patterns specific to Nodus v5. Install it once; Claude applies Nodus-specific rules automatically for the rest of your session.
 
 ## Installation
 
@@ -29,7 +29,7 @@ Edit `CLAUDE.md` to fill in your project name. Both files activate automatically
 
 ## What the skill covers
 
-The skill is built from the Nodus v4 source and test suite - every example in it was executed before inclusion. It teaches Claude:
+The skill is built from the Nodus v5 source and test suite - every example in it was executed before inclusion. It teaches Claude:
 
 **Language rules**
 - Record vs map distinction - when to use dot access vs bracket access, and the exact runtime errors each mixing mistake produces
@@ -68,7 +68,7 @@ Use integers for counters, indices, and workflow state - floats for measurements
 ## Requirements
 
 - Claude Code (CLI or desktop app)
-- Nodus v4.1.0+ (`pip install nodus-lang`)
+- Nodus v5.0.0+ (`pip install nodus-lang`)
 
 The skill file is a single `.skill` Markdown file - no additional dependencies.
 

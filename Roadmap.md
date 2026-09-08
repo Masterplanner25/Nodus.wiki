@@ -1,6 +1,10 @@
 # Roadmap
 
-Nodus v4.1.1 is the current stable release. Full 32-package companion ecosystem live on PyPI (33 projects counting `nodus-lang`).
+Nodus v5.12.0 is the current stable release, and the full [companion ecosystem](https://github.com/Masterplanner25/Nodus/blob/main/docs/ecosystem/README.md) is live on PyPI.
+
+The entries below are a dated record of what each release contained. They are
+not maintained after the fact — a package count in one of them is what was true
+that day, and the link above is the count that is true now.
 
 ## v4.1.1 — Released 2026-08-05
 

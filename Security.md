@@ -6,9 +6,16 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v4.0.x (latest) | ✅ Yes |
-| v3.0.2 | ✅ Yes (critical fixes only) |
-| v3.0.1 and earlier | ❌ No |
+| v5.12.x (latest) | ✅ Yes |
+| v5.0.x – v5.11.x | ⚠️ Upgrade first — see the note below |
+| v4.x and earlier | ❌ No |
+
+> **Two 5.x releases to skip.** **5.0.3** breaks `nodus-sdk` at construction
+> (fixed in 5.0.4) and **5.7.0** makes `nodus check` reject correct code (fixed
+> in 5.7.1).
+>
+> **Anything embedding a capability policy should be on 5.6.0 or later**: before
+> it, a policy could be bypassed by writing the *async* form of a call.
 
 ## Reporting a Vulnerability
 
@@ -25,6 +32,28 @@ Instead:
 - Steps to reproduce (minimal `.nd` script if applicable)
 - Potential impact
 - Suggested mitigation if known
+
+## The default posture changed in v5.0.0
+
+An **embedded** `NodusRuntime` denies subprocess, network and environment access
+by default. Advice written against v4.x — including "a bare runtime can shell
+out" — is now backwards. Grant explicitly:
+
+```python
+NodusRuntime(allow_subprocess=True, allow_network=True)
+```
+
+`allowed_paths` was already a jail on the current working directory and still is.
+
+**`nodus run` and the rest of the CLI are deliberately unaffected**, and a test
+pins both halves so the asymmetry is not tidied away by a later reader. What
+deny-by-default protects is work you did not fully author; a developer running a
+script they just wrote is not that.
+
+**`nodus serve` is confined too, since v5.10.0** — code submitted to the server
+cannot run subprocesses, open sockets or read the environment unless granted
+with `--allow-subprocess` / `--allow-network` / `--allow-env`, narrowed by
+`--allowed-commands` / `--allowed-hosts`.
 
 ## What Qualifies as a Security Issue
 

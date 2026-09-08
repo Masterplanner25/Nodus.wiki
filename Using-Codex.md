@@ -2,7 +2,7 @@
 
 See also: [[Using Claude Code]]
 
-A Codex-native skill for Nodus v4 is available that teaches Codex the idioms, gotchas, workflow patterns, and runtime traps specific to Nodus. Install it once; Codex can auto-trigger the skill in Nodus projects, or you can invoke `$nodus` explicitly.
+A Codex-native skill for Nodus v5 is available that teaches Codex the idioms, gotchas, workflow patterns, and runtime traps specific to Nodus. Install it once; Codex can auto-trigger the skill in Nodus projects, or you can invoke `$nodus` explicitly.
 
 ## Installation
 
@@ -33,7 +33,7 @@ Edit `AGENTS.md` to fill in your project name if needed. Once the files are in p
 
 ## What the Codex skill covers
 
-The skill is distilled from the Nodus v4 source, docs, and verified examples. It teaches Codex:
+The skill is distilled from the Nodus v5 source, docs, and verified examples. It teaches Codex:
 
 **Language rules**
 - Record vs map distinction - when to use dot access vs bracket access, and the exact runtime errors each mixing mistake produces
@@ -69,7 +69,7 @@ Use integers for counters, indices, and workflow state - floats for measurements
 ## Requirements
 
 - Codex
-- Nodus v4.1.0+ (`pip install nodus-lang`)
+- Nodus v5.0.0+ (`pip install nodus-lang`)
 
 The skill is a normal Codex skill folder with `SKILL.md`, `agents/openai.yaml`, and reference files.
 
