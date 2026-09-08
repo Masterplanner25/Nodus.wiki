@@ -144,6 +144,113 @@ The raw shape:
 }
 ```
 
+## Fan-Out with `each`
+
+*Added in v5.6.0.*
+
+A step can run once per item of an upstream step's result. The loop variable is
+named in the declaration and bound in the body.
+
+```nd
+workflow crawl {
+    step discover { return ["/a", "/b", "/c"] }
+    step fetch each page in discover { return "fetched " + page }
+}
+print(run_workflow(crawl)["steps"]["discover"])
+```
+
+```
+["/a", "/b", "/c"]
+```
+
+The fan-out is part of the graph, so `nodus graph` shows it and the runtime
+schedules the branches independently.
+
+---
+
+## Conditional Steps with `when`
+
+A step can carry a predicate that decides whether it runs at all. The predicate
+is `reached("label")` — a `checkpoint` emitted by an upstream step body — not an
+arbitrary expression over state.
+
+```nd
+workflow review_flow {
+    step review { checkpoint "approved"; return "looks good" }
+    step ship after review when reached("approved") { return "shipped" }
+}
+print(run_workflow(review_flow)["steps"]["ship"])
+```
+
+```
+shipped
+```
+
+Negation works: `when !reached("approved")` is how you write the other branch.
+A step whose guard is false is recorded as `skipped`, which is one of the three
+states a dependency can reach mid-run — so a downstream `with { on: [...] }`
+can join on it.
+
+---
+
+## Barrier State Cells
+
+*Added in v5.11.0.*
+
+`with { barrier: true }` makes every step that **reads** a cell wait for every
+step that **writes** it, inferred from the bodies. Writing `step d after b, c`
+says the same thing today and goes stale the moment a fourth writer is added.
+
+```nd
+workflow build {
+    state artifacts = [] with { barrier: true, merge: "append" }
+
+    step compile { artifacts += ["app.bin"]; return "ok" }
+    step assets  { artifacts += ["style.css"]; return "ok" }
+
+    step package { return "packaging " + str(len(artifacts)) + " artifact(s)" }
+}
+print(run_workflow(build)["steps"]["package"])
+```
+
+```
+packaging 2 artifact(s)
+```
+
+`package` names neither writer and still runs after both.
+
+> **Writers must write unconditionally.** A write inside an `if`, a loop or a
+> `match` arm, or in a step carrying `when`, is **refused at declaration** — a
+> reader waiting for a writer that may never write would wait forever.
+>
+> The inferred edges are **ordering, not data**. A barrier reader's body stays
+> zero-parameter, unlike `after`, which binds one parameter per dependency.
+
+Composes with `merge:`, as above.
+
+---
+
+## Compensation with `compensates`
+
+A step can declare the undo path for another step, so work that already
+succeeded can be reversed when a run ends failed.
+
+```nd
+workflow booking {
+    step reserve { return "seat-12" }
+    step release compensates reserve { return "released" }
+    step charge after reserve { return "charged" }
+}
+print(run_workflow(booking)["steps"]["charge"])
+```
+
+```
+charged
+```
+
+`release` does not run on the happy path — it is the compensation registered
+against `reserve`.
+
 ## Goal DSL
 
 Goals are a semantic variant of workflows designed for AI-native pipelines with `action` primitives.
@@ -186,6 +293,60 @@ Actions are only valid inside workflow/goal steps:
 | `action emit "event" with { ... }` | `emit(event, payload)` |
 
 The last action expression in a step is automatically returned as the step result.
+
+### `goal … over …` — a stopping condition
+
+*Added in v5.0.0 (#409).* The form above declares its own steps. This one wraps
+an existing **workflow** and re-runs it until a predicate holds.
+
+```nd
+workflow tune {
+    state score = 0i
+
+    step measure {
+        checkpoint "measured"
+        score = 7i
+        if (score >= 5i) { checkpoint "good_enough" }
+        return score
+    }
+}
+
+goal reach_quality over tune {
+    until reached("good_enough")
+    budget { max_iterations: 5, deadline_ms: 30000 }
+}
+
+let r = run_goal(reach_quality)
+print("satisfied=" + str(r["goal_satisfied"]))
+```
+
+```
+satisfied=true
+```
+
+The result map gains `goal_satisfied` and `iterations`.
+
+`reached("label")` refers to a `checkpoint "label"` inside a step body. **A label
+no step emits is a compile error**, not a silent never-satisfied loop — so
+`nodus check` catches the typo.
+
+> **Every pass re-runs the workflow from its declared state.** A `state` block is
+> re-initialised on each iteration, folded cells included, so a counter
+> incremented in a step reads `0` again on the next pass and a goal cannot make
+> progress *through workflow state*. Progress has to come from something the
+> workflow observes rather than something it stores.
+>
+> **At least one checkpoint must be unconditional.** If every `checkpoint` in the
+> wrapped workflow sits inside an `if`, the goal is refused at compile time: a
+> pass that does not satisfy the goal would record nothing to resume the next
+> pass from. The error says exactly that and asks for a waypoint at statement
+> level — `checkpoint "measured"` above is that waypoint.
+
+A goal that exhausts its budget returns an **error record**, not a result map, so
+index the result only after checking `type(r)`.
+
+Five contextual keywords come with this form — `over`, `until`, `budget`,
+`reached`, `retry`. Contextual, so they remain usable as identifiers.
 
 ## Persistence and Checkpoints
 
@@ -234,7 +395,44 @@ nodus workflow cleanup [--project-root <path> --retention-seconds N --force]
 nodus goal run script.nd [--goal <name>]
 nodus goal plan script.nd [--goal <name>]
 nodus goal resume <graph_id> [--checkpoint <label>]
+
+# Store migration (v5.10.0)
+nodus workflow migrate-store --to sqlite [--dry-run]
 ```
+
+### The default store changes at 6.0.0
+
+`SQLiteWorkflowStore` becomes the default. **Runs recorded in the JSON store are
+not visible to a SQLite one**, so an in-flight `waiting` run would become
+unresumable rather than move. Migrate before the major:
+
+```bash
+nodus workflow migrate-store --to sqlite
+```
+
+Non-destructive, supports `--dry-run`, and it preserves a parked run's wait.
+Setting `NODUS_WORKFLOW_STORE_BACKEND=local` keeps the JSON store deliberately
+and silences the warning an unconfigured local store holding runs prints once
+per process.
+
+> `nodus workflow cleanup` has **no** `--dry-run`. Passing one used to be
+> accepted and ignored while the deletion proceeded; since v5.12.0 an undeclared
+> flag is refused, so the command exits 1 and touches nothing. To preview, count
+> first and compare after.
+
+### Seeing what breaks at the next major
+
+```bash
+nodus check --staged
+```
+
+Reports what in a project hits one of the staged 6.0.0 changes, read from source.
+**Four of the five flips are answerable statically and the fifth is not**, so a
+clean run says *nothing found in what was checked* — never *ready*.
+
+`NODUS_STAGED_FLIP_REPORT=path` makes every staged-flip site a run touches append
+a JSON Lines record, so a whole test suite leaves an exposure list instead of
+stderr that scrolled past.
 
 ## Distributed Workers
 

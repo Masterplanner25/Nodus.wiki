@@ -177,6 +177,87 @@ print(rt.tasks())        // list of tracked coroutine tasks
 
 For structured concurrent execution with dependencies, retries, and persistence, use [[Workflows and Task Graphs]] instead of raw coroutines.
 
+## Absolute-Time Scheduling
+
+*Added in v5.11.0.*
+
+`sleep(ms)` waits **for a duration**. `sleep_until(instant)` waits **to an
+instant**. In any loop with a period, prefer the absolute form: a relative sleep
+adds whatever the body cost to every iteration, and the drift compounds.
+
+Measured over five iterations of 30 ms of work: **650 ms** with `sleep`, **500
+ms** against fixed instants.
+
+```nd
+import "std:runtime" as rt
+
+spawn(coroutine(fn() {
+    let deadline = rt.time_ms() + 30i
+    sleep_until(deadline)
+    print("woke")
+}))
+run_loop()
+```
+
+```
+woke
+```
+
+> **The deadline is on the scheduler's clock**, which `runtime.time_ms()` reads.
+> Not `clock()`, which is epoch *seconds*, and not `std:time`, which is wall
+> clock. Mixing them is not approximate, it is meaningless.
+>
+> Both are coroutine operations. Calling `sleep_until` at top level raises
+> *"sleep(ms) outside coroutine"* — wrap it in `spawn(coroutine(fn() { ... }))`
+> and call `run_loop()`.
+>
+> A deadline already in the past **yields once** rather than returning
+> immediately, so an overdue loop cannot starve its siblings.
+
+### `spawn_after(ms, fn)`
+
+Defers a spawn. The function takes no arguments.
+
+```nd
+spawn_after(20i, fn() { print("deferred") })
+run_loop()
+```
+
+```
+deferred
+```
+
+### `std:loop`
+
+Wraps both, and is written in Nodus with no host code — read it as the worked
+example. It exports `now`, `deadline`, `at`, `run_after`, `every` and `until`.
+
+```nd
+import "std:loop" as loop
+
+spawn(coroutine(fn() {
+    let ticks = loop.every(20i, 3i, fn(i) { print("tick") })
+    print("ran " + str(ticks) + " times")
+}))
+run_loop()
+```
+
+```
+tick
+tick
+tick
+ran 3 times
+```
+
+`loop.every(period_ms, count, body)` runs `body(i)` on a fixed period.
+`loop.until(instant, period_ms, body)` runs until an instant and returns the
+number of iterations.
+
+> **It is `run_after`, not `after`.** `after` is a reserved word, so
+> `loop.after(...)` does not parse. Every *contextual* keyword tried — `each`,
+> `over`, `when`, `state`, `until` — is a legal field name; only the reserved
+> one is out.
+
 ## Built-in Coroutine/Channel Functions
 
 | Function | Description |
