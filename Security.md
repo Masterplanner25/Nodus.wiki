@@ -6,8 +6,8 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v5.12.x (latest) | ✅ Yes |
-| v5.0.x – v5.11.x | ⚠️ Upgrade first — see the note below |
+| v5.13.x (latest) | ✅ Yes |
+| v5.0.x – v5.12.x | ⚠️ Upgrade first — see the note below |
 | v4.x and earlier | ❌ No |
 
 > **Two 5.x releases to skip.** **5.0.3** breaks `nodus-sdk` at construction
@@ -54,6 +54,13 @@ script they just wrote is not that.
 cannot run subprocesses, open sockets or read the environment unless granted
 with `--allow-subprocess` / `--allow-network` / `--allow-env`, narrowed by
 `--allowed-commands` / `--allowed-hosts`.
+
+**Since v5.13.0 the filesystem is confined as well.** Submitted code is jailed to
+the server's working directory; `--allow-paths` widens or narrows it. Before that
+it could read and write anywhere the server process could — and `--allow-paths`,
+the documented mitigation, compared roots it had not normalised and so refused
+every path including the ones it was given. If you run `nodus serve` on v5.12.0
+or earlier, treat it as having no filesystem boundary.
 
 ## What Qualifies as a Security Issue
 

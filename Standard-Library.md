@@ -23,7 +23,8 @@ Built-in functions are always available — no import needed.
 | `has_key(map, key)` | `true` if `key` is present in `map` (O(1)) |
 | `keys(map)` | List of all keys in a map |
 | `values(map)` | List of all values in a map |
-| `list_push(list, v)` | Append `v` to list in place; returns the list |
+| `list_push(list, v)` | Append `v` to list **in place**; returns the same list. `xs = list_push(xs, v)` reads functional and is not — use the bare form |
+| `copy(value)` | Deep copy of a list, map or record (5.13.0). Preserves shared structure rather than expanding it, terminates on a cycle, and refuses a value holding a function, channel, coroutine or task |
 | `list_pop(list)` | Remove and return the last element |
 | `input(prompt)` | Read a line from stdin (blocked by sandbox by default) |
 | `clock()` | Current time in milliseconds since epoch |
@@ -37,6 +38,13 @@ Built-in functions are always available — no import needed.
 `type()` returns `"number"` for float values (`42`, `3.14`) and `"int"` for integer literals (`42i`). `type()` returns `"error"` for err records returned by stdlib functions.
 
 `std:runtime.typeof(value)` returns even more granular types: `"int"` vs `"float"`.
+
+> **Containers alias — assignment binds, it does not copy.** `let b = a` gives a
+> second name for one list, map or record: mutating through either is visible
+> through both, at any depth and across a call boundary. `copy(value)` is how you
+> hand a container somewhere without it being changed underneath you. A workflow
+> `state` cell is the exception — it owns its value, so writing a container into a
+> cell stores a copy and reading one hands a copy back.
 
 ---
 
@@ -160,7 +168,7 @@ import "std:fs" as fs
 | `append(path, content)` | Append string to file |
 | `exists(path)` | Returns `true` if path exists |
 | `listdir(path)` | Returns list of filenames in directory |
-| `ensure_dir(path)` | Create directory if it doesn't exist |
+| `ensure_dir(path)` | Create the directory if it does not exist, idempotently; returns the path. An existing directory succeeds and missing parents are created. A **file** at the target is `io_error`. Before 5.13.0 it reported success for every failure |
 
 ```nd
 import "std:fs" as fs
