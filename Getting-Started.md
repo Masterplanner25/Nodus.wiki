@@ -1,6 +1,6 @@
 # Getting Started
 
-> **v5.13.0 — stable on PyPI.** Core language syntax, the VM execution model, and the `NodusRuntime` embedding API are stable and published.
+> **v5.14.0 — stable on PyPI.** Core language syntax, the VM execution model, and the `NodusRuntime` embedding API are stable and published.
 >
 > **If you are embedding:** v5.0.0 made an embedded runtime deny subprocess, network and environment access by default. See [Embedding API](Embedding-API).
 

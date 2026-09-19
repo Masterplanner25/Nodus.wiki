@@ -62,6 +62,17 @@ the documented mitigation, compared roots it had not normalised and so refused
 every path including the ones it was given. If you run `nodus serve` on v5.12.0
 or earlier, treat it as having no filesystem boundary.
 
+**Since v5.14.0 the execution budget is bounded and settable.** Every program
+submitted to the server runs under a wall-clock budget; `nodus serve
+--time-limit SECS` sets the ceiling, and a request may pass `timeout_ms` to ask
+for *less* — never more. Through v5.13.0 the budget was the CLI's 200 ms with no
+way to raise it, and a step that exceeded it under the server did not time out:
+it **hung the request forever**, so `while (true)` in a workflow step was a
+one-line denial of service against any `nodus serve` instance (#862). A breach
+now returns `ok: false` with `Execution timed out`. If you run `nodus serve` on
+v5.13.0 or earlier, do not accept workflow submissions from callers you do not
+trust to terminate.
+
 ## What Qualifies as a Security Issue
 
 | Issue Type | Report As |
@@ -116,7 +127,7 @@ One remaining gap is a **memory limit** — the amount of data a script can allo
 
 - **Embedded mode** — the host controls all sandbox parameters; untrusted scripts should always run with limits configured
 - **CLI mode** — `nodus run --step-limit N --time-limit N --allow-paths <paths>` for sandboxed execution from the command line
-- **Server mode** — `nodus serve --auth-token <token>` requires an `Authorization` header on all HTTP requests; `--allow-paths` restricts filesystem access
+- **Server mode** — `nodus serve --auth-token <token>` requires an `Authorization` header on all HTTP requests; `--allow-paths` restricts filesystem access; `--time-limit SECS` bounds each submitted program (v5.14.0)
 
 ## Known Considerations
 
