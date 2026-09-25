@@ -6,8 +6,8 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v5.13.x (latest) | ✅ Yes |
-| v5.0.x – v5.12.x | ⚠️ Upgrade first — see the note below |
+| v5.15.x (latest) | ✅ Yes |
+| v5.0.x – v5.14.x | ⚠️ Upgrade first — see the note below |
 | v4.x and earlier | ❌ No |
 
 > **Two 5.x releases to skip.** **5.0.3** breaks `nodus-sdk` at construction
@@ -61,6 +61,26 @@ it could read and write anywhere the server process could — and `--allow-paths
 the documented mitigation, compared roots it had not normalised and so refused
 every path including the ones it was given. If you run `nodus serve` on v5.12.0
 or earlier, treat it as having no filesystem boundary.
+
+**Since v5.15.0 a resume cannot exceed the bounds the host set.** A workflow
+that parks at `workflow_wait` and resumes runs on a derived VM, and through
+v5.14.0 that VM was given **no limits at all** — not the step budget, not the
+wall-clock deadline, not the memory ceiling, and a *tighter* frame cap reverted
+to the default. So a guest escaped every bound by parking and resuming, and the
+caller's own deadline did not catch it: a deadline is only consulted every 100
+instructions, and a program doing a handful of `resume_workflow` calls never
+executes 100 more. Measured against v5.14.0 — 8 resumes and roughly 800 ms of
+work inside a 300 ms budget, and about 270,000 instructions inside a budget of
+5,000 (#873). Ceilings are inherited now, and the step budget is passed down as
+the caller's *remainder* and charged back when the resume returns, so repeated
+resumes accumulate rather than each receiving a fresh allowance.
+
+**Also in v5.15.0: a module function's `agent_call` no longer reaches the
+process-global agent registry.** A `NodusRuntime` given its own `agent_registry`
+isolates agents per tenant (#185), and crossing into a module function undid it —
+the same call answered from the tenant's registry at top level and from the
+shared one inside a module. If you run more than one tenant in a process and
+your tools call agents from module code, upgrade (#868).
 
 **Since v5.14.0 the execution budget is bounded and settable.** Every program
 submitted to the server runs under a wall-clock budget; `nodus serve

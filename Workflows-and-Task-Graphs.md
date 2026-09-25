@@ -114,6 +114,37 @@ let resumed = resume_workflow(graph_id)
 let from_checkpoint = resume_workflow(graph_id, "after_research")
 ```
 
+### Advancing a parked run, and rejecting one
+
+A run parked at `workflow_wait` is advanced by a **payload**, and replayed by a
+**checkpoint plus a payload**. The checkpoint argument is what distinguishes the
+two:
+
+```nd
+// approve: satisfy the wait, run the rest of the flow
+let done = resume_workflow(graph_id, {"approved": true})
+
+// reject: replay from the checkpoint with feedback, then park again
+let again = resume_workflow(graph_id, "before_draft", {"feedback": "too formal"})
+```
+
+On the reject form the replayed step reads the feedback through
+`workflow_resume_payload()`, and post-wait steps do **not** run — so a
+side-effecting `publish` cannot fire on a rejection. The run returns to
+`waiting`, ready for the next review.
+
+`resume_workflow(graph_id, "before_draft")` — a checkpoint with *no* payload — is
+refused, because a rollback re-enters the waiting step, which waits again, so
+nothing would change. A checkpoint the run has not reached yet, or a typo, fails
+with `Checkpoint not found`.
+
+> **Before v5.15.0 the reject form was refused** (v5.5.0–v5.14.0), on the stated
+> grounds that the payload would be discarded. It was not — it reached the
+> replayed step; what it did not do was satisfy the wait. On those versions the
+> workaround is two calls: satisfy the wait with a payload every post-wait step
+> checks and no-ops on, then roll back. Note that this runs all of them, which is
+> why it is a workaround rather than the recipe.
+
 ### Workflow Result Shape
 
 `run_workflow()` returns a **map** — use bracket notation for all field access.
