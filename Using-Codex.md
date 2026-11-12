@@ -50,7 +50,7 @@ The skill is distilled from the Nodus v5 source, docs, and verified examples. It
 **Workflows**
 - Results are maps - always bracket notation: `r["steps"]["step_name"]`
 - Step results must be JSON-serializable - return maps (`{"k": v}`), not records (`{k: v}`)
-- `checkpoint` is valid inside step bodies only
+- `checkpoint` records inside a step body, or inside a function started with `durable_spawn` (5.16.0)
 - `retry_delay_ms > 0` makes retries async - use `try/catch` inside the step body for synchronous retry
 
 **References on demand**

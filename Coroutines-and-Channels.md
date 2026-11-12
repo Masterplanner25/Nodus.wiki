@@ -70,6 +70,73 @@ run_loop()
 
 `spawn(c)` schedules a coroutine on the event loop. `run_loop()` drives the scheduler until no runnable coroutines or timers remain.
 
+`spawn` returns the coroutine, which is the handle: `wait(task)` runs the loop
+until that task finishes and returns its value, and `cancel(task)` stops it and
+returns `true`. Nothing is joined or cancelled for you: a spawned task is not
+tied to the scope that spawned it.
+
+```nd
+fn work(n) {
+    sleep(10)
+    return n * 2i
+}
+fn forever() {
+    while (true) { sleep(10) }
+}
+let t = spawn(coroutine(fn() { return work(21i) }))
+let f = spawn(coroutine(forever))
+print(wait(t))      // 42
+print(cancel(f))    // true
+```
+
+## Durable Coroutines (5.16.0, Experimental)
+
+A coroutine lives in its process. `durable_spawn(key, fn, args)` runs a function
+as a coroutine backed by a run record in the workflow store, and each
+`checkpoint "label"` it reaches is written down before it goes on. If the process
+dies, running the program again with the same key resumes after the last
+checkpoint: the work before it does not run again.
+
+```nd
+fn worker(n) {
+    print("fetching \(n)")
+    checkpoint "fetched"
+    print("uploading")
+    return n * 2i
+}
+durable_spawn("job-1", worker, [21i])
+run_loop()
+```
+
+```
+$ NODUS_WORKFLOW_STORE_BACKEND=sqlite nodus run job.nd
+fetching 21
+uploading
+$ NODUS_WORKFLOW_STORE_BACKEND=sqlite nodus run job.nd
+$
+```
+
+The second run prints nothing: a finished key does nothing. Had the first run
+died after `checkpoint "fetched"`, the second would have printed only
+`uploading`.
+
+- **At-least-once between checkpoints.** Work after the last checkpoint runs
+  again after a crash, so make it safe to repeat.
+- **Needs a store whose claims are exclusive across processes:**
+  `NODUS_WORKFLOW_STORE_BACKEND=sqlite` today, the default from 6.0.0. On the
+  JSON store `durable_spawn` refuses and says so.
+- **The entry must be a named top-level function with no captured variables,**
+  and `args` must be plain data. They are copied, and the coroutine sees the
+  stored copy. The same key with different arguments is refused.
+- **A checkpoint inside a `for` loop over a list keeps its place,** and
+  deadlines carry across the restart.
+- **From outside:** `nodus workflow cancel --key <key>` stops one, and `nodus
+  workflow sweep` (or a server's sweeper) resumes unfinished ones.
+
+`checkpoint` outside a step and outside a durable coroutine fails, with a message
+naming `durable_spawn`. Full guide:
+[durable-coroutines.md](https://github.com/Masterplanner25/Nodus/blob/main/docs/guide/durable-coroutines.md).
+
 ### sleep
 
 ```nd
@@ -265,7 +332,10 @@ number of iterations.
 | `coroutine(fn)` | Create a coroutine from a function |
 | `resume(c)` | Resume a suspended coroutine |
 | `coroutine_status(c)` | Return status string |
-| `spawn(c)` | Schedule coroutine on event loop |
+| `spawn(c)` | Schedule coroutine on event loop; returns it as the task handle |
+| `wait(task)` | Run until the task finishes; return its value |
+| `cancel(task)` | Stop the task; returns `true` |
+| `durable_spawn(key, fn, args)` | Run `fn(args...)` as a durable coroutine (5.16.0, Experimental) |
 | `run_loop()` | Run scheduler until empty |
 | `sleep(ms)` | Suspend current coroutine |
 | `channel()` | Create a channel |
