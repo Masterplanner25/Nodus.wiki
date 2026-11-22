@@ -42,7 +42,7 @@ print(result["stdout"])    # "hello from Nodus\n"
 
 ## NodusRuntime Constructor
 
-The constructor takes 27 keyword arguments. The ones most embedders touch:
+The constructor takes 28 keyword arguments. The ones most embedders touch:
 
 ```python
 NodusRuntime(
@@ -82,6 +82,9 @@ NodusRuntime(
     extensions=None,
     event_sinks=None,
     on_error=None,
+
+    # execution
+    compile_functions=False,   # Experimental, 5.17.0
 )
 ```
 
@@ -119,6 +122,7 @@ mock-based test on the embedder's side stays green.
 | `extensions` | `None` | Extension names to load. |
 | `event_sinks` | `None` | Runtime event sinks. A plain callable works. |
 | `on_error` | `None` | Error hook. |
+| `compile_functions` | `False` | **Experimental, 5.17.0.** Compile hot functions to Python: one with a loop on its first call, any other after 32 calls. A compiled function behaves exactly as interpreted code does — same results, errors, stack traces, instruction counts, limits and capability checks. Functions that can suspend or use `try` stay interpreted, as does everything under a debugger, profiler or trace. `nodus run --compile` and `NODUS_COMPILE_FUNCTIONS=1` are the other two switches. |
 
 > The **Floor** (`DEFAULT_FLOOR`) sits under all of this and cannot be overridden
 > — a policy that allows everything still cannot let a program write into
