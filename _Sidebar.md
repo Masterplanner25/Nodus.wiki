@@ -1,4 +1,4 @@
-## Nodus v5.18
+## Nodus v5.19
 
 **Getting Started**
 - [[Home]]

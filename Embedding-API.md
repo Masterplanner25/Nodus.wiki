@@ -84,7 +84,7 @@ NodusRuntime(
     on_error=None,
 
     # execution
-    compile_functions=False,   # Experimental, 5.17.0
+    compile_functions=True,    # on by default since 5.19.0
 )
 ```
 
@@ -122,7 +122,7 @@ mock-based test on the embedder's side stays green.
 | `extensions` | `None` | Extension names to load. |
 | `event_sinks` | `None` | Runtime event sinks. A plain callable works. |
 | `on_error` | `None` | Error hook. |
-| `compile_functions` | `False` | **Experimental, 5.17.0.** Compile hot functions to Python: one with a loop on its first call, any other after 32 calls. A compiled function behaves exactly as interpreted code does — same results, errors, stack traces, instruction counts, limits and capability checks. Functions that can suspend or use `try` stay interpreted, as does everything under a debugger, profiler or trace. `nodus run --compile` and `NODUS_COMPILE_FUNCTIONS=1` are the other two switches. |
+| `compile_functions` | `True` | **On by default since 5.19.0** (opt-in in 5.17.0 and 5.18.0); Mostly Stable. Compile hot functions to Python: one with a loop on its first call, any other after 32 calls. A compiled function behaves exactly as interpreted code does — same results, errors, stack traces, instruction counts, limits and capability checks. Functions that can suspend or use `try` stay interpreted, as does everything under a debugger, profiler or trace. `False` runs everything interpreted, as does `nodus run --no-compile`. `NODUS_COMPILE_FUNCTIONS=0` turns it off for the whole process and overrides this argument, which makes it the switch to reach for if compiled code is ever suspected of a defect. |
 
 > The **Floor** (`DEFAULT_FLOOR`) sits under all of this and cannot be overridden
 > — a policy that allows everything still cannot let a program write into
