@@ -6,8 +6,8 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v5.17.x (latest) | ✅ Yes |
-| v5.0.x – v5.16.x | ⚠️ Upgrade first — see the note below |
+| v5.18.x (latest) | ✅ Yes |
+| v5.0.x – v5.17.x | ⚠️ Upgrade first — see the note below |
 | v4.x and earlier | ❌ No |
 
 > **Two 5.x releases to skip.** **5.0.3** breaks `nodus-sdk` at construction
@@ -16,6 +16,10 @@ Security fixes are applied to the **latest stable version** only.
 >
 > **Anything embedding a capability policy should be on 5.6.0 or later**: before
 > it, a policy could be bypassed by writing the *async* form of a call.
+>
+> **Anything relying on `max_memory_mb` should be on 5.18.0 or later**: before
+> it, a run that went past the ceiling and then ended within 256 instructions
+> reported success with the oversized value (#999).
 
 ## Reporting a Vulnerability
 

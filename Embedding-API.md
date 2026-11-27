@@ -99,7 +99,7 @@ mock-based test on the embedder's side stays green.
 | `timeout_ms` | `None` | Wall-clock deadline in ms. **`None` since the EMBED-001 fix** — no deadline unless asked for. |
 | `max_stdout_chars` | `20_000` | Max captured stdout. Output beyond it is silently truncated. |
 | `max_frames` | `None` | Max call stack depth. `None` still applies the 10,000-frame backstop, so runaway recursion raises `Call stack overflow` rather than growing until the OS kills the process. |
-| `max_memory_mb` | `None` | Memory ceiling for the run. |
+| `max_memory_mb` | `None` | Memory ceiling for the run: growth in process RSS since it started. Checked every 256 instructions and whenever the VM stops running Nodus code (since 5.18.0, #999). A single allocation is served before it is checked; only an OS limit prevents that. |
 | `coroutine_timeout_ms` | `None` | Per-coroutine deadline. |
 | `allow_subprocess` | **`False`** | Shell out. Denied by default since v5.0.0. |
 | `allow_network` | **`False`** | Open sockets. Denied by default since v5.0.0. |

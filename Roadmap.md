@@ -1,6 +1,6 @@
 # Roadmap
 
-Nodus v5.17.0 is the current stable release, and the full [companion ecosystem](https://github.com/Masterplanner25/Nodus/blob/main/docs/ecosystem/README.md) is live on PyPI.
+Nodus v5.18.0 is the current stable release, and the full [companion ecosystem](https://github.com/Masterplanner25/Nodus/blob/main/docs/ecosystem/README.md) is live on PyPI.
 
 The entries below are a dated record of what each release contained. They are
 not maintained after the fact — a package count in one of them is what was true
