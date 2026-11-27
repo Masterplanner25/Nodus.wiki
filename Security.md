@@ -6,8 +6,8 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v5.19.x (latest) | ✅ Yes |
-| v5.0.x – v5.18.x | ⚠️ Upgrade first — see the note below |
+| v5.20.x (latest) | ✅ Yes |
+| v5.0.x – v5.19.x | ⚠️ Upgrade first — see the note below |
 | v4.x and earlier | ❌ No |
 
 > **Two 5.x releases to skip.** **5.0.3** breaks `nodus-sdk` at construction
