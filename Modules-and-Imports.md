@@ -62,9 +62,10 @@ Modules with **no** `export` declarations export all top-level `let`/`fn`/assign
 When you `import "path"`, Nodus resolves in this order:
 
 1. `path.nd`
-2. `path.tl` (legacy fallback)
-3. `path/index.nd`
-4. `path/index.tl`
+2. `path/index.nd`
+
+`.tl` files are not resolved since 6.0.0, and importing one by name is an
+import error asking for the rename to `.nd`.
 
 For `import "std:strings"` — resolves to the built-in `std/strings.nd`.
 

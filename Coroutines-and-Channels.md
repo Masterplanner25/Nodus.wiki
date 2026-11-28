@@ -122,9 +122,10 @@ died after `checkpoint "fetched"`, the second would have printed only
 
 - **At-least-once between checkpoints.** Work after the last checkpoint runs
   again after a crash, so make it safe to repeat.
-- **Needs a store whose claims are exclusive across processes:**
-  `NODUS_WORKFLOW_STORE_BACKEND=sqlite` today, the default from 6.0.0. On the
-  JSON store `durable_spawn` refuses and says so.
+- **Needs a store whose claims are exclusive across processes:** SQLite, the
+  default since 6.0.0, so there is nothing to set up. Under
+  `NODUS_WORKFLOW_STORE_BACKEND=local` (the JSON store) `durable_spawn` refuses
+  and says so.
 - **The entry must be a named top-level function with no captured variables,**
   and `args` must be plain data. They are copied, and the coroutine sees the
   stored copy. The same key with different arguments is refused.

@@ -1,6 +1,6 @@
 # Getting Started
 
-> **v5.21.0 — stable on PyPI.** Core language syntax, the VM execution model, and the `NodusRuntime` embedding API are stable and published.
+> **v6.0.0 — stable on PyPI.** 6.0.0 is a major: upgrading from 5.x, read the [migration guide](https://github.com/Masterplanner25/Nodus/blob/main/docs/migration/v6.0-staged-flips.md) first. Core language syntax, the VM execution model, and the `NodusRuntime` embedding API are stable and published.
 >
 > **If you are embedding:** v5.0.0 made an embedded runtime deny subprocess, network and environment access by default. See [Embedding API](Embedding-API).
 

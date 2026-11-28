@@ -33,7 +33,7 @@ Nodus is a lightweight, dynamically-typed scripting language implemented in Pyth
 - **Not a systems language** — no memory management, no native code generation; performance ceiling is the Python host
 - **Not a web framework** — no HTTP routing, template engine, or ORM
 - **Not a general application language** — no GUI toolkit, no OS process model
-- **Not a typed language** — type annotations are optional hints, not enforced at runtime
+- **Not a typed language** — type annotations are optional and not enforced at runtime (an unknown type name is a syntax error since 6.0.0)
 
 ## Comparison to Similar Languages
 

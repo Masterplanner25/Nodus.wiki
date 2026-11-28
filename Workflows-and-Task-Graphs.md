@@ -431,20 +431,20 @@ nodus goal resume <graph_id> [--checkpoint <label>]
 nodus workflow migrate-store --to sqlite [--dry-run]
 ```
 
-### The default store changes at 6.0.0
+### The default store is SQLite since 6.0.0
 
-`SQLiteWorkflowStore` becomes the default. **Runs recorded in the JSON store are
-not visible to a SQLite one**, so an in-flight `waiting` run would become
-unresumable rather than move. Migrate before the major:
+`SQLiteWorkflowStore` is the default. **Runs recorded in the JSON store are not
+visible to a SQLite one**, so with no backend configured, a JSON store holding
+runs SQLite lacks makes the default store refuse to open, naming them, rather
+than hiding a parked run. Migrate:
 
 ```bash
 nodus workflow migrate-store --to sqlite
 ```
 
-Non-destructive, supports `--dry-run`, and it preserves a parked run's wait.
-Setting `NODUS_WORKFLOW_STORE_BACKEND=local` keeps the JSON store deliberately
-and silences the warning an unconfigured local store holding runs prints once
-per process.
+Non-destructive, supports `--dry-run`, it preserves a parked run's wait, and the
+refusal does not stop it. Setting `NODUS_WORKFLOW_STORE_BACKEND=local` keeps the
+JSON store.
 
 > `nodus workflow cleanup` has **no** `--dry-run`. Passing one used to be
 > accepted and ignored while the deletion proceeded; since v5.12.0 an undeclared
@@ -457,13 +457,11 @@ per process.
 nodus check --staged
 ```
 
-Reports what in a project hits one of the staged 6.0.0 changes, read from source.
-**Four of the five flips are answerable statically and the fifth is not**, so a
-clean run says *nothing found in what was checked* — never *ready*.
-
-`NODUS_STAGED_FLIP_REPORT=path` makes every staged-flip site a run touches append
-a JSON Lines record, so a whole test suite leaves an exposure list instead of
-stderr that scrolled past.
+Reports what in a project hits a change staged for the next major, read from
+source. On 6.0.0 nothing is staged: every 6.0.0 change landed, and plain
+`nodus check` now reports what those scans found, as an error where the scan is
+exact and a warning where the run decides. On 5.21.0, `--staged` is the way to
+see what 6.0.0 will break before upgrading.
 
 ## Distributed Workers
 
