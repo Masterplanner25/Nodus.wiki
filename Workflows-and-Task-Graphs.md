@@ -458,10 +458,11 @@ nodus check --staged
 ```
 
 Reports what in a project hits a change staged for the next major, read from
-source. On 6.0.0 nothing is staged: every 6.0.0 change landed, and plain
+source. Since 6.0.0 nothing is staged: every 6.0.0 change landed, and plain
 `nodus check` now reports what those scans found, as an error where the scan is
-exact and a warning where the run decides. On 5.21.0, `--staged` is the way to
-see what 6.0.0 will break before upgrading.
+exact and a warning where the run decides. Since 6.0.1 the register targets
+7.0.0, so `--staged` reads `Staged for 7.0.0` and lists nothing yet. On 5.21.0,
+`--staged` is the way to see what 6.0.0 will break before upgrading.
 
 ## Distributed Workers
 
