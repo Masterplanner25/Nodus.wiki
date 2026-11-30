@@ -1,6 +1,6 @@
 # Roadmap
 
-Nodus v6.0.1 is the current stable release, and the full [companion ecosystem](https://github.com/Masterplanner25/Nodus/blob/main/docs/ecosystem/README.md) is live on PyPI.
+Nodus v6.0.2 is the current stable release, and the full [companion ecosystem](https://github.com/Masterplanner25/Nodus/blob/main/docs/ecosystem/README.md) is live on PyPI.
 
 The entries below are a dated record of what each release contained. They are
 not maintained after the fact — a package count in one of them is what was true
@@ -183,7 +183,7 @@ Patch release fixing two stress-test eval bugs and a retroactively-disclosed str
 
 **Embedded Automation Engine** — Applications embed Nodus to provide scripting, automation logic, and task orchestration via `NodusRuntime`.
 
-**Self-Hosting Compiler** — Rewriting the Nodus compiler in Nodus itself. Prerequisites: stable language semantics (✅), stable bytecode (✅), reliable module system (✅).
+**Self-Hosting Compiler** — ✅ Written. [`examples/selfhost/`](https://github.com/Masterplanner25/Nodus/tree/main/examples/selfhost) is a lexer, parser, compiler and optimizer in Nodus that compile themselves to the same bytecode as the Python pipeline, in about 8 s on CPython. Decided 2026-11-29: the Python compiler stays the default, and the VM stays in the host. See [Language Vision §Bootstrapping](https://github.com/Masterplanner25/Nodus/blob/main/docs/language/LANGUAGE_VISION.md#bootstrapping) and [#173](https://github.com/Masterplanner25/Nodus/issues/173).
 
 **Distributed Task Runtime (Experimental)** — Possible evolution for distributed worker execution; not on a fixed timeline.
 
