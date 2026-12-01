@@ -6,10 +6,18 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v6.0.x (latest) | ✅ Yes |
+| v6.1.x (latest) | ✅ Yes |
+| v6.0.x | ⚠️ Upgrade to 6.1.0 if you run `nodus serve` (see below) |
 | v5.x | ⚠️ Upgrade first — 6.0.0 is a major, see the [migration guide](https://github.com/Masterplanner25/Nodus/blob/main/docs/migration/v6.0-staged-flips.md) |
 | v4.x and earlier | ❌ No |
 
+> **Any `nodus serve` that accepts code you did not write should be on 6.1.0 or
+> later.** From 5.10.0 to 6.0.2, a default server refused
+> `import "std:subprocess"`, `std:http` and `std:env`, but ran the same
+> capabilities called directly (`subprocess_run`, `http_get`, `env_get`). A
+> confined `NodusRuntime` resuming a workflow had the same gap
+> ([release notes](https://github.com/Masterplanner25/Nodus/releases/tag/v6.1.0)).
+>
 > **Two 5.x releases to skip.** **5.0.3** breaks `nodus-sdk` at construction
 > (fixed in 5.0.4) and **5.7.0** makes `nodus check` reject correct code (fixed
 > in 5.7.1).

@@ -1,4 +1,4 @@
-## Nodus v6.0
+## Nodus v6.1
 
 **Getting Started**
 - [[Home]]
