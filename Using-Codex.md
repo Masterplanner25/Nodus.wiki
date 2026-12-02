@@ -6,7 +6,7 @@ A Codex-native skill for Nodus v5 is available that teaches Codex the idioms, go
 
 ## Installation
 
-Two assets to copy from the [`skills/`](https://github.com/Masterplanner25/nodus-lang/tree/main/skills) directory:
+Two assets to copy from the [`skills/`](https://github.com/Masterplanner25/Nodus/tree/main/skills) directory:
 
 | File | Where to put it | Purpose |
 |------|----------------|---------|
