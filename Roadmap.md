@@ -134,7 +134,7 @@ Patch release fixing two stress-test eval bugs and a retroactively-disclosed str
 
 | Goal | Status |
 |---|---|
-| Frozen opcode set (47 stable, 0 provisional), `BYTECODE_VERSION = 4` | ✅ |
+| Frozen opcode set (47 stable at v1.0; 52 as of 6.1.0), `BYTECODE_VERSION = 4` then 5 | ✅ |
 | Stable module system (live bindings, re-exports, circular detection) | ✅ |
 | Stable embedding API (`NodusRuntime`) | ✅ |
 | `try/catch/finally` — all five exit paths | ✅ |

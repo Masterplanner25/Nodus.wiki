@@ -1,16 +1,18 @@
 # Bytecode Reference
 
-> **Frozen at v1.0 — 47 stable opcodes.**
-> All 47 active opcodes are **stable**. Zero provisional opcodes remain.
-> `BYTECODE_VERSION = 4`. Released 2026-03-15.
+> **Frozen at v1.0, 52 stable opcodes as of 6.1.0.** 47 at the freeze (2026-03-15); `MOD` and
+> `RESET_LOCAL_IDX` were added after it without the extension process, and `LOAD_LOCAL_FIELD`,
+> `JUMP_IF_LOCAL_NE_CONST` and `ENTER` through it (#969, 5.17.0, stable since 5.19.0).
+> Zero provisional opcodes. `BYTECODE_VERSION = 5`.
 >
 > Post-freeze additions require a version bump and a FREEZE_PROPOSAL.md amendment.
+> The authoritative reference is `docs/runtime/BYTECODE_REFERENCE.md` in the repo.
 
 ## Executive Summary
 
 Nodus compiles source to bytecode executed by a stack-based virtual machine. The compiler (`compiler.py`) lowers AST nodes to tuple instructions, the optimizer (`optimizer.py`) rewrites bytecode without changing semantics, and the VM dispatch loop (`vm.py`) executes the optimized instruction stream.
 
-The instruction set is **frozen at v1.0**: 47 active stable opcodes, `BYTECODE_VERSION = 4`.
+The instruction set is **frozen at v1.0**: as of 6.1.0, 52 active stable opcodes, `BYTECODE_VERSION = 5`.
 
 ## VM Model
 
@@ -29,6 +31,7 @@ The dict dispatch table replaced the previous `if/elif` chain in v0.7, yielding 
 | 2 | 0.8.0 | `LOAD_LOCAL_IDX` / `STORE_LOCAL_IDX` / `FRAME_SIZE` added |
 | 3 | v1.0 (pre-freeze) | `LOAD_LOCAL` removed; compiler fallbacks replaced with asserts |
 | 4 | v1.0 | `FINALLY_END` added; handler stack extended to 4-tuple |
+| 5 | 5.17.0 | `LOAD_LOCAL_FIELD`, `JUMP_IF_LOCAL_NE_CONST`, `ENTER` added (#969); `MOD` and `RESET_LOCAL_IDX` had been added under 4 without a bump |
 
 ## Complete Opcode Table
 
@@ -38,16 +41,20 @@ The dict dispatch table replaced the previous `if/elif` chain in v0.7, yielding 
 | `LOAD` | variable | `→ value` | Load variable by name (module-qualified) |
 | `LOAD_LOCAL_IDX` | variable (fast) | `→ value` | Slot-indexed local variable read |
 | `STORE_LOCAL_IDX` | variable (fast) | `value →` | Slot-indexed local variable write |
+| `RESET_LOCAL_IDX` | variable (fast) | (none) | Give a slot a fresh binding (per-iteration closure capture); added after the freeze |
+| `LOAD_LOCAL_FIELD` | variable (fast) | `→ value` | Fused `LOAD_LOCAL_IDX; LOAD_FIELD` (optimizer only, #969) |
 | `LOAD_UPVALUE` | closure | `→ value` | Read captured upvalue |
 | `STORE` | variable | `v →` | Store variable by name |
 | `STORE_UPVALUE` | closure | `v →` | Write captured upvalue |
 | `STORE_ARG` | calls | `arg →` | Bind positional argument to parameter |
 | `FRAME_SIZE` | frame setup | (none) | Pre-allocate locals array for function frame |
+| `ENTER` | frame setup | `args →` | Fused `FRAME_SIZE` plus each `STORE_ARG` of a function prologue (optimizer only, #969) |
 | `POP` | housekeeping | `v →` | Discard top value |
 | `ADD` | arithmetic | `a, b → a+b` | Addition / string concatenation |
 | `SUB` | arithmetic | `a, b → a-b` | Subtraction |
 | `MUL` | arithmetic | `a, b → a*b` | Multiplication |
 | `DIV` | arithmetic | `a, b → a/b` | Division |
+| `MOD` | arithmetic | `a, b → a%b` | Remainder (`%`); added after the freeze |
 | `NEG` | arithmetic | `v → -v` | Unary negation |
 | `EQ` | comparison | `a, b → bool` | `==` |
 | `NE` | comparison | `a, b → bool` | `!=` |
@@ -60,6 +67,7 @@ The dict dispatch table replaced the previous `if/elif` chain in v0.7, yielding 
 | `JUMP` | control | (none) | Unconditional jump to absolute IP |
 | `JUMP_IF_FALSE` | control | `cond →` | Jump if falsey |
 | `JUMP_IF_TRUE` | control | `cond →` | Jump if truthy |
+| `JUMP_IF_LOCAL_NE_CONST` | control | (none) | Fused `LOAD_LOCAL_IDX; PUSH_CONST; EQ; JUMP_IF_FALSE` (optimizer only, #969) |
 | `HALT` | control | — | Terminate VM execution |
 | `GET_ITER` | iteration | `iterable → iter` | Obtain iterator |
 | `ITER_NEXT` | iteration | `iter → value` | Advance iterator; jump to end if done |

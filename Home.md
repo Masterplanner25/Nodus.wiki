@@ -65,7 +65,7 @@ nodus run hello.nd
 | Page | Description |
 |---|---|
 | [[Embedding API]] | NodusRuntime, host functions, sandbox config |
-| [[Bytecode Reference]] | All 47 stable opcodes (frozen at v1.0) |
+| [[Bytecode Reference]] | All 52 stable opcodes (frozen at v1.0, five added since) |
 
 ### Project
 | Page | Description |

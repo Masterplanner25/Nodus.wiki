@@ -5,7 +5,7 @@ Nodus is a lightweight, dynamically-typed scripting language implemented in Pyth
 ## What Kind of Language Nodus Is
 
 - **Dynamically typed** — type annotations are optional and do not change runtime behavior; they feed into `nodus check` static analysis only
-- **Bytecode-compiled** — source is lexed, parsed, compiled to bytecode, and executed by a stack VM; the opcode set is frozen at BYTECODE_VERSION = 4 (47 stable opcodes)
+- **Bytecode-compiled** — source is lexed, parsed, compiled to bytecode, and executed by a stack VM; the opcode set is frozen (as of 6.1.0: 52 stable opcodes, BYTECODE_VERSION = 5)
 - **Coroutines-first** — cooperative scheduling via `coroutine()`, `resume()`, `spawn()`, and `run_loop()` is built into the language core
 - **Workflow-aware** — `workflow` and `goal` DSL constructs compile into persistent task graphs with dependency tracking, checkpoints, and resume-after-restart
 - **AI-native primitives** — `std:tool` (MCP-compatible tool registry), `std:identity` (trace IDs), `std:effects` (exactly-once semantics), `std:sys` (versioned syscall dispatch), `std:retry`, `std:circuit_breaker`
@@ -64,7 +64,7 @@ source (.nd)
 ## Key Stability Guarantees
 
 - Core language syntax: **stable**
-- Opcode set (47 opcodes, `BYTECODE_VERSION = 4`): **frozen** (no new opcodes since v1.0)
+- Opcode set (as of 6.1.0: 52 opcodes, `BYTECODE_VERSION = 5`): **frozen**; additions go through the extension process (three fused opcodes in 5.17.0, #969)
 - `NodusRuntime` embedding API: **stable**
 - Module system (live bindings, re-exports, circular detection): **stable**
 - `try/catch/finally`: **stable**
