@@ -6,11 +6,18 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v6.1.x (latest) | ✅ Yes |
-| v6.0.x | ⚠️ Upgrade to 6.1.0 if you run `nodus serve` (see below) |
+| v6.2.x (latest) | ✅ Yes |
+| v6.1.x | ⚠️ Upgrade to 6.2.0 (import confinement, see below) |
+| v6.0.x | ⚠️ Upgrade to 6.2.0; it also carries 6.1.0's `nodus serve` fix (see below) |
 | v5.x | ⚠️ Upgrade first — 6.0.0 is a major, see the [migration guide](https://github.com/Masterplanner25/Nodus/blob/main/docs/migration/v6.0-staged-flips.md) |
 | v4.x and earlier | ❌ No |
 
+> **Anything that runs code you did not write should be on 6.2.0 or later.**
+> Before it, some forms of import path could load a module from outside the
+> project root, in the CLI, `NodusRuntime(project_root=...)`, the LSP and the
+> tooling loader (GHSA-6qxw-vwfr-mxqv;
+> [release notes](https://github.com/Masterplanner25/Nodus/releases/tag/v6.2.0)).
+>
 > **Any `nodus serve` that accepts code you did not write should be on 6.1.0 or
 > later.** From 5.10.0 to 6.0.2, a default server refused
 > `import "std:subprocess"`, `std:http` and `std:env`, but ran the same
