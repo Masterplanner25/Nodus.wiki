@@ -6,7 +6,8 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v6.3.x (latest) | ✅ Yes |
+| v6.4.x (latest) | ✅ Yes |
+| v6.3.x | ⚠️ Upgrade to 6.4.0 if a guest must not read the host's tools (see below) |
 | v6.2.x | ⚠️ Upgrade to 6.3.0 (`nodus_execute` confinement, see below) |
 | v6.1.x | ⚠️ Upgrade to 6.3.0; it also carries 6.2.0's import confinement |
 | v6.0.x | ⚠️ Upgrade to 6.3.0; it also carries 6.1.0's `nodus serve` fix (see below) |
@@ -22,6 +23,13 @@ Security fixes are applied to the **latest stable version** only.
 > module functions or host-registered tools (GHSA-23q4-82vg-4x2v, 5.10.0 to
 > 6.2.0). Until you can upgrade, `capability_policy=DenyList("tool.invoke")`
 > closes both ([release notes](https://github.com/Masterplanner25/Nodus/releases/tag/v6.3.0)).
+>
+> **On 6.4.0 or later** if a guest must not read your tool catalogue: through
+> 6.3.0, `NodusRuntime(extensions=[])` refused a host-registered tool's
+> invocation but still let the guest list and describe it (`tool_list`,
+> `tool_lookup`, `tool_has`) and remove it for the run (`tool_unregister`), and
+> every tool record carried the host's Python handler (#1164,
+> [release notes](https://github.com/Masterplanner25/Nodus/releases/tag/v6.4.0)).
 >
 > **On 6.2.0 or later** for import confinement: before it, some forms of import path could load a module from outside the
 > project root, in the CLI, `NodusRuntime(project_root=...)`, the LSP and the
