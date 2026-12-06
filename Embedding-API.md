@@ -119,7 +119,7 @@ mock-based test on the embedder's side stays green.
 | `persist_workflow_source` | `True` | Persist a run's source so a resume can rebuild it. |
 | `capability_policy` | `None` | Optional three-valued `allow \| ask \| deny` policy consulted at the host boundary. `ask` with no `approval_channel` denies. |
 | `approval_channel` | `None` | Where an `ask` decision goes. |
-| `extensions` | `None` | Extension names to load. |
+| `extensions` | `None` | Domain surfaces the runtime carries: any of `workflow`, `tool`, `agent`, `syscall`, `memory`; `None` keeps all of them. From 6.3.0 a withheld surface is withheld in imported module functions and from host-registered tools too. |
 | `event_sinks` | `None` | Runtime event sinks. A plain callable works. |
 | `on_error` | `None` | Error hook. |
 | `compile_functions` | `True` | **On by default since 5.19.0** (opt-in in 5.17.0 and 5.18.0); Mostly Stable. Compile hot functions to Python: one with a loop on its first call, any other after 32 calls. A compiled function behaves exactly as interpreted code does — same results, errors, stack traces, instruction counts, limits and capability checks. Functions that can suspend or use `try` stay interpreted, as does everything under a debugger, profiler or trace. `False` runs everything interpreted, as does `nodus run --no-compile`. `NODUS_COMPILE_FUNCTIONS=0` turns it off for the whole process and overrides this argument, which makes it the switch to reach for if compiled code is ever suspected of a defect. |

@@ -6,14 +6,24 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v6.2.x (latest) | ✅ Yes |
-| v6.1.x | ⚠️ Upgrade to 6.2.0 (import confinement, see below) |
-| v6.0.x | ⚠️ Upgrade to 6.2.0; it also carries 6.1.0's `nodus serve` fix (see below) |
+| v6.3.x (latest) | ✅ Yes |
+| v6.2.x | ⚠️ Upgrade to 6.3.0 (`nodus_execute` confinement, see below) |
+| v6.1.x | ⚠️ Upgrade to 6.3.0; it also carries 6.2.0's import confinement |
+| v6.0.x | ⚠️ Upgrade to 6.3.0; it also carries 6.1.0's `nodus serve` fix (see below) |
 | v5.x | ⚠️ Upgrade first — 6.0.0 is a major, see the [migration guide](https://github.com/Masterplanner25/Nodus/blob/main/docs/migration/v6.0-staged-flips.md) |
 | v4.x and earlier | ❌ No |
 
-> **Anything that runs code you did not write should be on 6.2.0 or later.**
-> Before it, some forms of import path could load a module from outside the
+> **Anything that runs code you did not write should be on 6.3.0 or later.**
+> Before it, guest code could call `tool_call("nodus_execute", ...)` and have
+> the code it passed run with none of the runtime's confinement: no capability
+> flags, `capability_policy`, `allowed_paths` or step budget, in `NodusRuntime`
+> and `nodus serve` alike (GHSA-q4rf-c4xg-8hf5, critical, 0.5.0 to 6.2.0). And
+> `extensions=` withheld its surfaces from top-level code only, not from imported
+> module functions or host-registered tools (GHSA-23q4-82vg-4x2v, 5.10.0 to
+> 6.2.0). Until you can upgrade, `capability_policy=DenyList("tool.invoke")`
+> closes both ([release notes](https://github.com/Masterplanner25/Nodus/releases/tag/v6.3.0)).
+>
+> **On 6.2.0 or later** for import confinement: before it, some forms of import path could load a module from outside the
 > project root, in the CLI, `NodusRuntime(project_root=...)`, the LSP and the
 > tooling loader (GHSA-6qxw-vwfr-mxqv;
 > [release notes](https://github.com/Masterplanner25/Nodus/releases/tag/v6.2.0)).
