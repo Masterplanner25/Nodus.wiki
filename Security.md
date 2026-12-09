@@ -6,7 +6,8 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v6.4.x (latest) | ✅ Yes |
+| v6.5.x (latest) | ✅ Yes |
+| v6.4.x | ⚠️ Upgrade to 6.5.0; no security change, it fixes the debugger |
 | v6.3.x | ⚠️ Upgrade to 6.4.0 if a guest must not read the host's tools (see below) |
 | v6.2.x | ⚠️ Upgrade to 6.3.0 (`nodus_execute` confinement, see below) |
 | v6.1.x | ⚠️ Upgrade to 6.3.0; it also carries 6.2.0's import confinement |

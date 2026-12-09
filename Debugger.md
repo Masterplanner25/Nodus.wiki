@@ -13,7 +13,8 @@ Both entrypoints use the same runtime debugger hooks in `src/nodus/runtime/debug
 nodus debug script.nd
 ```
 
-The debugger starts paused before the first instruction.
+The debugger starts paused before the program's first instruction. Its imports load first,
+so an imported module's top-level code has already run at that point.
 
 ### Commands
 
@@ -70,7 +71,8 @@ The DAP adapter communicates over stdio using standard `Content-Length` framing 
 | Request | Description |
 |---|---|
 | `initialize` | Initialize the adapter |
-| `launch` | Launch a script for debugging |
+| `launch` | Load a script for debugging; it waits at its first line |
+| `configurationDone` | Start the script (since 6.5.0) |
 | `disconnect` | End the debug session |
 | `setBreakpoints` | Set source-line breakpoints |
 | `continue` | Resume execution |
@@ -87,14 +89,25 @@ The DAP adapter communicates over stdio using standard `Content-Length` framing 
 ```json
 {
     "program": "/path/to/script.nd",
-    "projectRoot": "/path/to/project"
+    "projectRoot": "/path/to/project",
+    "stopOnEntry": false
 }
 ```
 
 - `program` — required; path to the `.nd` file to debug
 - `projectRoot` — optional; used for import resolution
+- `stopOnEntry` — optional; `true` pauses on the script's first line (reason `entry`)
 
-Execution starts paused at entry so the client can register breakpoints before continuing.
+The adapter follows the standard handshake: `launch` loads the script (imports included),
+the client sends its breakpoints, and `configurationDone` starts it, running to the first
+breakpoint. `initialize` reports `supportsConfigurationDoneRequest: true`, so VS Code sends
+`configurationDone` itself. A script that does not compile, or whose import cannot be
+found, fails the `launch` request.
+
+Through 6.4.0 every launch paused at entry, so VS Code stopped on line 1 before the first
+breakpoint ([#1176](https://github.com/Masterplanner25/Nodus/issues/1176)), and any script
+with an import failed with `Undefined variable`
+([#1179](https://github.com/Masterplanner25/Nodus/issues/1179)).
 
 ### Data Exposed to Editors
 
