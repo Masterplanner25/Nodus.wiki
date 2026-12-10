@@ -6,9 +6,10 @@ Security fixes are applied to the **latest stable version** only.
 
 | Version | Supported |
 |---|---|
-| v6.6.x (latest) | ✅ Yes |
-| v6.5.x | ⚠️ Upgrade to 6.6.1; no security change, it fixes workflows that dropped steps and reported success |
-| v6.4.x | ⚠️ Upgrade to 6.6.1; no security change, it also fixes the debugger |
+| v6.7.x (latest) | ✅ Yes |
+| v6.6.x | ⚠️ Upgrade to 6.7.0 if you run `nodus serve`, or programs on several threads (see below) |
+| v6.5.x | ⚠️ Upgrade to 6.7.0; it also fixes workflows that dropped steps and reported success |
+| v6.4.x | ⚠️ Upgrade to 6.7.0; it also fixes the debugger |
 | v6.3.x | ⚠️ Upgrade to 6.4.0 if a guest must not read the host's tools (see below) |
 | v6.2.x | ⚠️ Upgrade to 6.3.0 (`nodus_execute` confinement, see below) |
 | v6.1.x | ⚠️ Upgrade to 6.3.0; it also carries 6.2.0's import confinement |
@@ -16,6 +17,12 @@ Security fixes are applied to the **latest stable version** only.
 | v5.x | ⚠️ Upgrade first — 6.0.0 is a major, see the [migration guide](https://github.com/Masterplanner25/Nodus/blob/main/docs/migration/v6.0-staged-flips.md) |
 | v4.x and earlier | ❌ No |
 
+> **Any `nodus serve`, or a host running `NodusRuntime` on several threads, should be on
+> 6.7.0 or later.** Before it, programs running at once in one process could be given each
+> other's output, and a request to `nodus serve` that named no session could read, change or
+> delete another session's memory (GHSA-v7q6-mggc-hf2m, medium, 0.3.0 to 6.6.1;
+> [advisory](https://github.com/Masterplanner25/Nodus/security/advisories/GHSA-v7q6-mggc-hf2m)).
+>
 > **Anything that runs code you did not write should be on 6.3.0 or later.**
 > Before it, guest code could call `tool_call("nodus_execute", ...)` and have
 > the code it passed run with none of the runtime's confinement: no capability
